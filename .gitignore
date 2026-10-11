@@ -1,0 +1,43 @@
+# Saídas temporárias de compilação LaTeX
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.dvi
+/artigo/*.pdf
+
+# Pacotes de distribuição e ferramentas locais
+*.zip
+/ferramentas-latex/
+/artigo/revisao/
+
+# Java e ferramentas de desenvolvimento (segundo bimestre)
+target/
+build/
+.gradle/
+*.class
+.idea/
+*.iml
+.vscode/
+
+# Temporários e configurações locais
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+~$*
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+Desktop.ini

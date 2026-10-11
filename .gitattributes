@@ -1,0 +1,14 @@
+# Manter os fontes iguais entre Windows, Linux e Overleaf.
+* text=auto
+*.md text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.bst text eol=lf
+*.sty text eol=lf
+*.json text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Preservar os bytes dos documentos e evitar diffs de texto em PDFs.
+*.pdf binary
+*.xlsx binary

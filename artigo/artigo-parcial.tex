@@ -1,0 +1,91 @@
+\documentclass[12pt]{article}
+\usepackage{sbc-template}
+\usepackage[brazil]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,url}
+\sloppy
+
+\title{O efeito do limiar de troca no Merge Sort híbrido\\com Insertion Sort: uma proposta de avaliação}
+\author{Felipe Gabriel Souza Libório\inst{1}, Felipe Vieira Brazão e Silva\inst{1}\\
+Gabriel Coelho Goes\inst{1}, Ricardo Silva de Almeida\inst{1}}
+\address{Centro Universitário do Estado do Pará (CESUPA)\\Belém -- PA -- Brasil}
+
+\begin{document}
+\maketitle
+
+\begin{resumo}
+A combinação de Merge Sort e Insertion Sort permite substituir chamadas recursivas sobre subvetores pequenos por uma rotina simples de inserção. Entretanto, a análise assintótica não determina qual limiar oferece o melhor desempenho em uma implementação concreta. Este artigo parcial propõe investigar como esse limiar afeta o tempo de execução, as comparações e as movimentações de elementos em entradas de diferentes tamanhos e graus de ordenação. A fundamentação relaciona divisão e conquista, limites assintóticos, engenharia de ordenação e métodos adaptativos por intercalação. A metodologia prevê implementar, em Java, um Merge Sort convencional e uma variante híbrida com a mesma intercalação, variando exclusivamente o caso-base. Serão utilizados vetores gerados de maneira reproduzível, quatro perfis de entrada e medições com aquecimento da máquina virtual. O estudo será executado em um computador pessoal com Windows 11 e processador AMD Ryzen 5 7520U. A contribuição prevista é uma comparação delimitada do compromisso entre recursão e inserção; os experimentos ainda não foram realizados.
+\end{resumo}
+\noindent\textbf{Palavras-chave:} ordenação híbrida; Merge Sort; Insertion Sort; complexidade; experimentação de algoritmos.
+
+\begin{abstract}
+Combining Merge Sort and Insertion Sort replaces recursive calls on small subarrays with a simple insertion routine. However, asymptotic analysis does not determine which threshold provides the best performance in a concrete implementation. This partial paper proposes investigating how the threshold affects running time, comparisons, and element movements across different input sizes and degrees of presortedness. The theoretical background connects divide and conquer, asymptotic bounds, sorting engineering, and adaptive merging methods. The methodology comprises a conventional Merge Sort and a hybrid variant implemented in Java, sharing the same merging procedure and differing only in their base cases. Reproducible generated arrays, four input profiles, and virtual machine warmup will support the measurements. The study will run on a personal computer with Windows 11 and an AMD Ryzen 5 7520U processor. Its expected contribution is a scoped comparison of the tradeoff between recursion and insertion. No experimental results are available at this stage.
+\end{abstract}
+\noindent\textbf{Keywords:} hybrid sorting; Merge Sort; Insertion Sort; complexity; algorithm experimentation.
+
+\section{Introdução}
+Ordenar dados é uma operação recorrente em sistemas de informação e uma base para buscas, agrupamentos e processamento de registros. Algoritmos com a mesma ordem de crescimento podem apresentar tempos diferentes devido às operações executadas e às escolhas de implementação. Merge Sort oferece crescimento previsível, enquanto Insertion Sort evita a estrutura recursiva e pode ser conveniente para trechos pequenos \cite{R01,R02}. A combinação dos dois permite estudar a relação entre análise formal e desempenho observado.
+
+O problema recebe um vetor $A$ com $n$ inteiros e devolve uma permutação $B$ dos mesmos elementos, tal que $B_i\leq B_{i+1}$ para $0\leq i<n-1$. Na variante híbrida, um parâmetro inteiro $k\geq1$ define o maior tamanho de subvetor tratado por Insertion Sort. A pergunta de pesquisa é: como $k$ afeta o desempenho do Merge Sort híbrido em diferentes tamanhos e perfis de entrada?
+
+O objetivo geral é avaliar esse efeito em um ambiente definido. Os objetivos específicos são justificar a corretude e o custo da variante, implementar uma comparação controlada, medir tempo e operações e verificar se a escolha do limiar se mantém em entradas independentes. O eixo principal é divisão e conquista (E4), articulado à análise de complexidade (E1).
+
+A literatura já contempla hibridização e ordenação adaptativa. A contribuição pretendida é isolar o efeito do caso-base, sem atribuir ao limiar ganhos de outras otimizações. Não se presume um valor universalmente ótimo. A Seção 2 apresenta a fundamentação e os trabalhos relacionados; a Seção 3 descreve o estudo previsto. Esta versão contém planejamento, sem implementação ou resultados experimentais.
+
+\section{Fundamentação teórica e trabalhos relacionados}
+\subsection{Componentes, corretude e custo do híbrido}
+Para funções de custo não negativas, $O(g(n))$ expressa um limite superior assintótico, $\Omega(g(n))$ um inferior e $\Theta(g(n))$ a combinação dos dois. Essas notações não identificam, isoladamente, melhor, pior ou caso médio \cite{R04}. Neste trabalho, os limites se referem ao pior caso, salvo indicação contrária, e os logaritmos têm base dois.
+
+Insertion Sort mantém um prefixo ordenado e insere nele o próximo elemento. Sua versão por deslocamentos tem tempo $\Theta(n^2)$ no pior caso, $\Theta(n)$ em entrada crescente e espaço auxiliar $\Theta(1)$. Merge Sort divide o vetor em duas partes equilibradas, ordena-as e intercala seus elementos. Com intercalação linear e sem teste para dispensá-la, a recorrência $T(n)=2T(n/2)+\Theta(n)$ produz $\Theta(n\log n)$ em tempo e $\Theta(n)$ de espaço auxiliar \cite{R01,R02}.
+
+O híbrido interrompe a divisão quando o comprimento do trecho é menor ou igual a $k$. A inserção ordena cada folha; por indução no comprimento, as chamadas recursivas devolvem metades ordenadas, e a intercalação devolve sua união ordenada, preservando os elementos. Para garantir estabilidade, a inserção deslocará somente chaves estritamente maiores, e a intercalação escolherá primeiro o elemento da metade esquerda em caso de empate. Assim, preserva-se a ordem relativa de chaves iguais.
+
+Para $1\leq k\leq n$, a divisão equilibrada gera $\Theta(n/k)$ folhas de tamanho $\Theta(k)$. No pior caso, sua ordenação por inserção custa $\Theta((n/k)k^2)=\Theta(nk)$. Os $\Theta(\log(n/k))$ níveis de intercalação custam $\Theta(n)$ cada. Logo, para a variante proposta,
+\begin{equation}
+T(n,k)=\Theta\!\left(n\log(n/k)+nk\right).
+\label{eq:custo}
+\end{equation}
+O limite é atingível com folhas em ordem decrescente e intercalação que sempre percorre os trechos. Para $k$ constante, mantém-se $\Theta(n\log n)$; se $k=n$, obtém-se o pior caso quadrático da inserção. O buffer de intercalação ocupa $\Theta(n)$, além da pilha $O(1+\log(n/k))$. Essa análise é uma dedução para o algoritmo do grupo, apoiada nos componentes descritos em \cite{R02}, e não um resultado experimental.
+
+\subsection{Comparação da literatura e delimitação}
+Sedgewick e Wayne apresentam a inserção em subvetores pequenos como uma melhoria de Merge Sort. Entretanto, a implementação MergeX também combina teste de metades já ordenadas e alternância de buffers \cite{R01}. Comparar esse conjunto diretamente com uma versão básica impediria atribuir a diferença de tempo apenas a $k$. Bentley e McIlroy \cite{R05} mostram, em uma rotina baseada em Quicksort, a importância de ajustar componentes e testar perfis adversos. Seu estudo sustenta o cuidado experimental, mas seus parâmetros não se transferem automaticamente para Merge Sort.
+
+LaMarca e Ladner \cite{R06} investigam a influência da hierarquia de memória na ordenação. O trabalho explica por que a ordem assintótica e a contagem de operações não descrevem sozinhas o tempo observado. Porém, seus resultados de hardware não predizem os ganhos no computador deste estudo; sem medir faltas de cache, não será possível identificar esse mecanismo como causa de uma diferença.
+
+TimSort, Peeksort e Powersort exploram sequências monotônicas contíguas, chamadas \emph{runs}, em vez de somente cortar a recursão por tamanho. Auger et al. \cite{R07} demonstram, para a versão de TimSort de Python analisada, tempo $O(n+n\log\rho)$, sendo $\rho$ o número de runs. Munro e Wild \cite{R08} propõem políticas de intercalação próximas do ótimo e utilizam corte 24 em seus experimentos. Esse valor é uma escolha da avaliação publicada, não uma garantia de melhor limiar em outro ambiente.
+
+Cawley Gelling et al. \cite{R09} ampliam Powersort para intercalações de múltiplas runs e avaliam custos de movimentação e desempenho. Essa alteração atua na política de intercalação, que será mantida fixa aqui. Mankowitz et al. \cite{R10} investigam rotinas pequenas de ordenação descobertas por aprendizado por reforço. Sua contribuição contextualiza a relevância dos componentes pequenos, sem estabelecer um limiar para a combinação Merge Sort/Insertion Sort.
+
+A matriz anexa evidencia que a discussão de memória se concentra em poucos trabalhos e que os estudos de hibridização empregam algoritmos e ambientes diferentes. O recorte escolhido compara apenas o caso-base, variando tamanho e perfil da entrada no mesmo equipamento. A lacuna operacional é compreender esse compromisso na implementação definida, sem alegar ineditismo da combinação nem superioridade sobre métodos adaptativos que não serão implementados.
+
+\section{Metodologia prevista}
+\subsection{Implementação e geração das instâncias}
+Serão implementados em Java 21 um Merge Sort recursivo convencional, com caso-base de comprimento até um, e o híbrido, com inserção para comprimento até $k$. As variantes compartilharão a intercalação binária estável e um buffer pré-alocado. Não haverá teste para ignorar intercalações, alternância de buffers ou detecção de runs. Os limiares serão $\{1,4,8,16,24,32,48,64\}$; $k=1$ permitirá conferir a equivalência com a referência convencional.
+
+As instâncias serão vetores \texttt{int[]} de tamanhos $2^{10}$, $2^{12}$, $2^{14}$, $2^{16}$, $2^{18}$ e $2^{20}$, com quatro perfis: permutação aleatória de $0$ a $n-1$, crescente, decrescente e quase ordenado. Este último partirá do crescente e aplicará $\lceil0{,}01n\rceil$ trocas entre índices sorteados; essa definição não equivale a fixar o número de inversões. A permutação será gerada por Fisher--Yates com \texttt{java.util.Random}, registrando algoritmo, sementes e parâmetros.
+
+Serão usadas dez sementes para ajuste e outras dez, disjuntas, para avaliação. As mesmas instâncias serão fornecidas a todas as variantes; perfis determinísticos não serão tratados como dez amostras independentes apenas por repetição. Dados sintéticos permitem controlar tamanho e perturbação, embora limitem a generalização para cargas reais. A seleção de entradas e métricas seguirá a relação entre pergunta e desenho experimental discutida por McGeoch \cite{R03}.
+
+\subsection{Ambiente e protocolo de medição}
+O ambiente previsto é um computador pessoal x64 com AMD Ryzen 5 7520U, frequência informada de 2,80 GHz e 8 GB de RAM, dos quais 7,28 GB utilizáveis. O sistema informado é Windows 11 Home Single Language, versão 25H2, compilação 26200.9457. Serão registrados novamente sistema, distribuição e versão exata do JDK/JVM, versão do Java Microbenchmark Harness (JMH), argumentos e revisão do código na execução. O JMH será empregado como ferramenta de medição; sua documentação técnica ficará no material de reprodução.
+
+O protocolo inicial prevê uma thread de benchmark, heap de 1 GiB, três processos independentes da JVM, cinco iterações de aquecimento e dez iterações medidas por processo, de um segundo cada. Os parâmetros serão confirmados em piloto; alterações serão documentadas antes da coleta final. A máquina permanecerá ligada à tomada, no mesmo modo de energia e com atividades concorrentes reduzidas. A ordem das configurações será sorteada em blocos para reduzir efeitos de temperatura e de execução prolongada.
+
+Geração, restauração das entradas e verificação de corretude ficarão fora da região cronometrada. Cada ordenação receberá uma entrada restaurada, evitando medir repetidamente um vetor já ordenado. A restauração utilizará vetores pré-alocados, com o mesmo procedimento nas variantes; seu possível efeito sobre cache será reconhecido. O resultado será consumido pelo benchmark para impedir eliminação do trabalho. Pausas de coleta de lixo e ocorrências anômalas serão registradas, sem exclusão de amostras por conveniência.
+
+\subsection{Métricas, análise e validade}
+Serão medidos tempo por ordenação e sua dispersão, comparações entre chaves e movimentações, definidas como escritas de elementos no vetor ou buffer durante a ordenação. As contagens serão feitas em execuções separadas, pois a instrumentação pode alterar o tempo. O uso de memória será descrito pelo tamanho dos vetores e pela análise do espaço auxiliar; ocupação total da JVM não será confundida com memória exclusiva do algoritmo.
+
+A corretude será conferida contra uma cópia ordenada pela biblioteca, em testes fora do benchmark, incluindo vetor vazio, unitário, valores repetidos e extremos de inteiros. A estabilidade será verificada separadamente com pares de chave e posição original, pois inteiros iguais não permitem observá-la diretamente.
+
+Os resultados serão apresentados por tamanho, perfil e limiar, com médias por processo, medianas e intervalos interquartis. Iterações de um mesmo processo não serão tratadas como observações totalmente independentes. O ganho relativo será $S=t_{\text{convencional}}/t_{\text{híbrido}}$: valores acima de um indicam menor tempo do híbrido. O limiar de menor mediana no conjunto de ajuste será escolhido por perfil e tamanho, com preferência pelo menor em caso de empate, e avaliado nas sementes reservadas.
+
+Gráficos de tempo contra $n$, razões $t/(n\log_2n)$ e ajustes $t(n)=a\,n\log_2n+b\,n+c$, acompanhados dos resíduos, permitirão confrontar crescimento e medições para $k$ fixo. Ajuste empírico não prova complexidade. Serão discutidas divergências, aquecimento, ruído, temperatura e diferenças entre operações e tempo, sem atribuição causal a cache. Código, gerador, dados e instruções de reprodução serão disponibilizados no segundo bimestre. Os resultados ficarão restritos ao ambiente e às instâncias avaliados.
+
+\section*{Declaração de uso de ferramentas de IA}
+Foi utilizado ChatGPT/Codex, da OpenAI, para apoio à busca e organização das referências, síntese assistida, estruturação e redação preliminar, tradução do resumo, revisão textual e preparação dos arquivos. As fontes foram consultadas pelo grupo, que informou leitura integral de R08, R09 e R10 da matriz. A revisão final das sínteses e desta redação cabe aos autores. Não foram gerados dados nem resultados experimentais por IA.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+\end{document}
