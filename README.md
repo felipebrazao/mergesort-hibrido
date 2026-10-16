@@ -9,7 +9,7 @@ Projeto da disciplina de Análise e Projeto de Algoritmos do **Centro Universit�
 - Felipe Gabriel Souza Libório
 - Felipe Vieira Brazão e Silva
 - Gabriel Coelho Goes
-- Ricardo Silva de Almeida
+- João Ricardo Silva de Almeida
 
 ## Documentos do primeiro bimestre
 

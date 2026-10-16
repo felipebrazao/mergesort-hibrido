@@ -1,6 +1,6 @@
 # Ambiente experimental previsto — computador pessoal
 
-Autores: Felipe Gabriel Souza Libório; Felipe Vieira Brazão e Silva; Gabriel Coelho Goes; Ricardo Silva de Almeida.
+Autores: Felipe Gabriel Souza Libório; Felipe Vieira Brazão e Silva; Gabriel Coelho Goes; João Ricardo Silva de Almeida.
 
 Filiação: Centro Universitário do Estado do Pará — CESUPA.
 
