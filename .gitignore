@@ -3,6 +3,7 @@
 *.bbl
 *.blg
 *.log
+!resultados/**/*.log
 *.out
 *.toc
 *.lof
@@ -21,6 +22,7 @@
 
 # Java e ferramentas de desenvolvimento (segundo bimestre)
 target/
+/.ferramentas/
 build/
 .gradle/
 *.class
