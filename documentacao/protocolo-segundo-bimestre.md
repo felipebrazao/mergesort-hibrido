@@ -9,6 +9,7 @@ Investigar como o limiar k afeta o tempo e as operações do Merge Sort com Inse
 ## Instâncias
 
 - Tamanhos: 1024, 4096, 16384, 65536, 262144 e 1048576.
+- Extensão registrada em 26/11/2026, antes de sua medição: incluir 655360 = 5 × 2^17. Nas potências de dois, k=16/24 e k=32/48 geram as mesmas folhas; esse tamanho adicional produz folhas de 20 e 40 elementos para k=24 e 48 e permite distinguir esses pares. Seus oito blocos serão executados após os 48 blocos originais, em ordem predefinida em `scripts/complementar.ps1`. A posição tardia desse tamanho também deve ser reconhecida como limitação.
 - Perfis: aleatório por Fisher–Yates; crescente; decrescente; quase ordenado por ceil(n/100) trocas aleatórias a partir do crescente.
 - Gerador: java.util.Random; sementes de ajuste 10001–10010 e de avaliação 20001–20010.
 - Cada iteração medida usa uma semente, na ordem indicada. As dez sementes são repetidas nos três processos. Perfis crescente e decrescente são determinísticos: repetições não representam novas instâncias.

@@ -14,7 +14,7 @@ FIG=ROOT/'artigo'/'figuras'
 FIG.mkdir(parents=True,exist_ok=True)
 PROFILES=['aleatorio','crescente','decrescente','quase']
 LABELS={'aleatorio':'Aleatório','crescente':'Crescente','decrescente':'Decrescente','quase':'Quase ordenado'}
-NS=[1024,4096,16384,65536,262144,1048576]
+NS=[1024,4096,16384,65536,262144,655360,1048576]
 VS=['PURO','H1','H4','H8','H16','H24','H32','H48','H64']
 COLORS={'PURO':'#234661','H24':'#b95625','selecionado':'#208779'}
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'figure.dpi':140})
@@ -46,7 +46,7 @@ def main():
                 forkrows.append({'fase':fase,'perfil':p,'n':n,'variante':v,'fork':f,'media_us':float(fork.mean()),'mediana_us':float(np.median(fork))})
                 for it,t in enumerate(fork,1):
                     iterations.append({'fase':fase,'perfil':p,'n':n,'variante':v,'fork':f,'iteracao':it,'semente':(10000 if fase=='ajuste' else 20000)+it,'tempo_us':float(t)})
-    assert len(configs)==432
+    assert len(configs)==504
     csvout('resumo-configuracoes.csv',list(configs.values()));csvout('medias-processos.csv',forkrows);csvout('iteracoes.csv',iterations)
     csvout('integridade-dados.csv',hashes)
     selected=[]
@@ -66,7 +66,7 @@ def main():
         X=np.column_stack((x*np.log2(x)/1e6,x/1e6,np.ones(len(x))))
         coef=np.linalg.lstsq(X,y,rcond=None)[0];pred=X@coef;res=y-pred
         sst=float(((y-y.mean())**2).sum());r2=1-float((res**2).sum())/sst if sst else None
-        fits.append({'perfil':p,'variante':v,'a_us':float(coef[0]/1e6),'b_us':float(coef[1]/1e6),'c_us':float(coef[2]),'r2':r2,'rmse_us':float(np.sqrt(np.mean(res**2))),'pontos':6,'parametros':3})
+        fits.append({'perfil':p,'variante':v,'a_us':float(coef[0]/1e6),'b_us':float(coef[1]/1e6),'c_us':float(coef[2]),'r2':r2,'rmse_us':float(np.sqrt(np.mean(res**2))),'pontos':7,'parametros':3})
         for n,obs,estim,erro in zip(NS,y,pred,res):residuals.append({'perfil':p,'variante':v,'n':n,'observado_us':float(obs),'ajustado_us':float(estim),'residuo_us':float(erro)})
     csvout('ajustes.csv',fits);csvout('residuos.csv',residuals)
     smap={(r['perfil'],r['n']):r for r in selected}
@@ -100,7 +100,7 @@ def main():
       for j in range(8):ax.text(j,i,f'{matrix[i,j]:.2f}×',ha='center',va='center',color='white' if matrix[i,j]>(matrix.min()+matrix.max())/2 else '#152d3e',fontsize=9)
     fig.colorbar(im,ax=ax,label='Speedup sobre o convencional');savefig(fig,'limiares')
     with (ROOT/'resultados/final/contagens.csv').open(encoding='utf-8') as f:counts=list(csv.DictReader(f))
-    expected=2*6*9*(10+1+1+10);assert len(counts)==expected,(len(counts),expected)
+    expected=2*7*9*(10+1+1+10);assert len(counts)==expected,(len(counts),expected)
     op_summary=[]
     for p in PROFILES:
       for n in NS:
@@ -112,6 +112,10 @@ def main():
       for n in NS:
         aa=[r for r in op_summary if r['perfil']==p and r['n']==n and r['variante'] in ['PURO','H1']]
         assert aa[0]['comparacoes_media']==aa[1]['comparacoes_media'] and aa[0]['movimentacoes_media']==aa[1]['movimentacoes_media']
+        if n!=655360:
+            for pair in [('H16','H24'),('H32','H48')]:
+                bb=[r for r in op_summary if r['perfil']==p and r['n']==n and r['variante'] in pair]
+                assert bb[0]['comparacoes_media']==bb[1]['comparacoes_media'] and bb[0]['movimentacoes_media']==bb[1]['movimentacoes_media']
     fig,axs=plt.subplots(1,2,figsize=(9,3.1),layout='constrained')
     for ax,metric,label in zip(axs,['comparacoes_media','movimentacoes_media'],['Comparações (milhões)','Escritas (milhões)']):
         for p in PROFILES:
@@ -120,7 +124,7 @@ def main():
         ax.set(xlabel='Limiar k',ylabel=label);ax.grid(alpha=.18)
     axs[0].legend(fontsize=8);savefig(fig,'operacoes')
     speedups=[r['speedup'] for r in selected]
-    summary={'configuracoes':len(configs),'processos_jvm':len(forkrows),'iteracoes_medidas':len(iterations),'instancias_contadas':len(counts),'ganhos_reservados':sum(s>1 for s in speedups),'total_celulas':24,'speedup_min':min(speedups),'speedup_max':max(speedups),'speedup_geometrico':math.exp(float(np.log(speedups).mean())),'escolhas':selected,'ajustes':[r for r in fits if r['variante'] in ['PURO','H24']],'h1_speedup_min':min(configs['avaliacao',p,n,'PURO']['mediana_processos_us']/configs['avaliacao',p,n,'H1']['mediana_processos_us'] for p in PROFILES for n in NS),'h1_speedup_max':max(configs['avaliacao',p,n,'PURO']['mediana_processos_us']/configs['avaliacao',p,n,'H1']['mediana_processos_us'] for p in PROFILES for n in NS)}
+    summary={'configuracoes':len(configs),'processos_jvm':len(forkrows),'iteracoes_medidas':len(iterations),'instancias_contadas':len(counts),'ganhos_reservados':sum(s>1 for s in speedups),'total_celulas':28,'speedup_min':min(speedups),'speedup_max':max(speedups),'speedup_geometrico':math.exp(float(np.log(speedups).mean())),'escolhas':selected,'ajustes':[r for r in fits if r['variante'] in ['PURO','H24']],'h1_speedup_min':min(configs['avaliacao',p,n,'PURO']['mediana_processos_us']/configs['avaliacao',p,n,'H1']['mediana_processos_us'] for p in PROFILES for n in NS),'h1_speedup_max':max(configs['avaliacao',p,n,'PURO']['mediana_processos_us']/configs['avaliacao',p,n,'H1']['mediana_processos_us'] for p in PROFILES for n in NS)}
     (OUT/'sintese.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({k:v for k,v in summary.items() if k not in ['escolhas','ajustes']},ensure_ascii=False,indent=2))
 
