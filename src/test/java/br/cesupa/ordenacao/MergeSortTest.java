@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 
 class MergeSortTest {
-    private static final int[] KS={1,4,8,16,24,32,48,64};
+    private static final int[] KS={1,4,8,16,24,32,48,64,128,256,512};
     private void conferir(int[] original) {
         int[] esperado=original.clone();Arrays.sort(esperado);
         for(int k:KS) {

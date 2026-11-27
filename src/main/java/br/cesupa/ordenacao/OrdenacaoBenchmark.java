@@ -10,7 +10,7 @@ import org.openjdk.jmh.runner.IterationType;
 public class OrdenacaoBenchmark {
     @Param({"1024","4096","16384","65536","262144","1048576"}) public int n;
     @Param({"aleatorio","crescente","decrescente","quase"}) public String perfil;
-    @Param({"PURO","H1","H4","H8","H16","H24","H32","H48","H64"}) public String variante;
+    @Param({"PURO","H1","H4","H8","H16","H24","H32","H48","H64","H128","H256","H512"}) public String variante;
     @Param({"ajuste","avaliacao"}) public String fase;
     private int[][] bases, esperados;
     private int[] entrada,buffer,base,esperado;
