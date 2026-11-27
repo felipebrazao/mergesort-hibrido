@@ -7,7 +7,9 @@ BASE=ROOT/'resultados/complementar-limiares'
 def conferir_principal():
     manifest=json.loads((BASE/'preservacao-principal.json').read_text(encoding='utf-8'))
     actual={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for folder in ['final','analise'] for p in (ROOT/'resultados'/folder).rglob('*') if p.is_file()}
-    assert actual==manifest,'A campanha principal foi alterada.'
+    published=BASE/'preservacao-principal-git.json'
+    canonical=json.loads(published.read_text(encoding='utf-8')) if published.exists() else manifest
+    assert actual==manifest or actual==canonical,'A campanha principal não corresponde a nenhum snapshot registrado.'
     print('Campanha principal preservada:',len(actual),'arquivos byte a byte.')
 
 def main():

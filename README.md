@@ -106,7 +106,7 @@ Arquivos de tempo e contagem brutos ficam em `resultados/final`. Logs do piloto 
 
 ## Reproduzir a extensão da faixa de limiares
 
-A campanha independente está em `resultados/complementar-limiares/`, incluindo ambiente, commit, SHA-256 do JAR, ordem dos blocos, logs, contagens e análise. O [protocolo complementar](documentacao/protocolo-complementar-limiares.md) registra as escolhas antes da coleta. `resultados/final` e `resultados/analise` permanecem intactos; `preservacao-principal.json` permite conferir seus 131 arquivos byte a byte.
+A campanha independente está em `resultados/complementar-limiares/`, incluindo ambiente, commit, SHA-256 do JAR, ordem dos blocos, logs, contagens e análise. O [protocolo complementar](documentacao/protocolo-complementar-limiares.md) registra as escolhas antes da coleta. `resultados/final` e `resultados/analise` permanecem intactos; `preservacao-principal.json` registra seus 131 arquivos locais byte a byte. `preservacao-principal-git.json` registra a mesma campanha no formato publicado pelo Git; 16 arquivos diferem somente por finais de linha. A validação aceita um snapshot completo ou o outro, sem reescrever as pastas principais.
 
 São remedidos PURO, H32 e H64 e acrescentados H128, H256 e H512, nos sete tamanhos, quatro perfis e duas fases: 336 configurações, 1008 processos e 10080 iterações medidas. O protocolo mantém três forks, cinco aquecimentos, dez medidas de 200 ms, uma thread e heap de 1 GiB. As contagens separadas das seis variantes totalizam 1848 execuções verificadas. PURO e H64 são referências comuns; os speedups usam sempre tempos da mesma campanha, sem comparar tempos absolutos entre as duas campanhas.
 
