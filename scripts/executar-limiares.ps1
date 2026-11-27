@@ -29,6 +29,17 @@ function Completo([string]$arquivo) {
  } catch {return $false}
 }
 Exigir-Ambiente
+$preservacao=Join-Path $destino 'preservacao-principal.json'
+if(-not(Test-Path -LiteralPath $preservacao)){
+ $manifesto=@{}
+ foreach($pasta in @('final','analise')){
+  Get-ChildItem -LiteralPath (Join-Path $raiz "resultados\$pasta") -Recurse -File | ForEach-Object {
+   $nomeRelativo=$_.FullName.Substring($raiz.Length+1).Replace('\','/')
+   $manifesto[$nomeRelativo]=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+  }
+ }
+ [IO.File]::WriteAllText($preservacao,($manifesto | ConvertTo-Json),$utf8)
+}
 $jdk=Get-ChildItem -LiteralPath "$raiz\.ferramentas" -Directory -Filter 'jdk-21*' | Select-Object -First 1
 $java=Join-Path $jdk.FullName 'bin\java.exe'
 $jshell=Join-Path $jdk.FullName 'bin\jshell.exe'

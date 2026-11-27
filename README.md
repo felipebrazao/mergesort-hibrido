@@ -33,7 +33,7 @@ Nos tamanhos potência de dois, H16/H24 e H32/H48 geram as mesmas folhas. O tama
 
 O [protocolo](documentacao/protocolo-segundo-bimestre.md) registra o desenho, as mudanças em relação à versão parcial e as limitações. Metadados e hashes estão em [resultados/final](resultados/final). O protocolo e a inclusão do tamanho adicional foram publicados antes da análise dos resultados.
 
-Os fontes Java medidos correspondem à revisão [a4c1dbd](https://github.com/felipebrazao/mergesort-hibrido/tree/a4c1dbd01517f176f30437657a4ccb464818ad76/src). O manifesto `codigo-medido.json` e `proveniencia-codigo.json` identificam os arquivos e o JAR utilizados; as mudanças posteriores de documentação e análise não alteraram a implementação medida.
+Os fontes Java medidos na campanha principal correspondem à revisão [a4c1dbd](https://github.com/felipebrazao/mergesort-hibrido/tree/a4c1dbd01517f176f30437657a4ccb464818ad76/src). O manifesto `codigo-medido.json` e `proveniencia-codigo.json` identificam os arquivos e o JAR utilizados. A campanha complementar abaixo possui seu próprio commit e JAR; a rotina de ordenação mantém a mesma implementação.
 
 ## Instâncias e análise
 
@@ -104,6 +104,26 @@ O analisador valida a existência das 504 configurações e das dez iterações 
 
 Arquivos de tempo e contagem brutos ficam em `resultados/final`. Logs do piloto são exploratórios e não integram as tabelas finais. Perfis de cache e GC não foram coletados; temperatura e frequência efetiva não foram instrumentadas. Diferenças pequenas, inclusive entre PURO e H1, não são apresentadas como significância estatística ou como ganho universal.
 
+## Reproduzir a extensão da faixa de limiares
+
+A campanha independente está em `resultados/complementar-limiares/`, incluindo ambiente, commit, SHA-256 do JAR, ordem dos blocos, logs, contagens e análise. O [protocolo complementar](documentacao/protocolo-complementar-limiares.md) registra as escolhas antes da coleta. `resultados/final` e `resultados/analise` permanecem intactos; `preservacao-principal.json` permite conferir seus 131 arquivos byte a byte.
+
+São remedidos PURO, H32 e H64 e acrescentados H128, H256 e H512, nos sete tamanhos, quatro perfis e duas fases: 336 configurações, 1008 processos e 10080 iterações medidas. O protocolo mantém três forks, cinco aquecimentos, dez medidas de 200 ms, uma thread e heap de 1 GiB. As contagens separadas das seis variantes totalizam 1848 execuções verificadas. PURO e H64 são referências comuns; os speedups usam sempre tempos da mesma campanha, sem comparar tempos absolutos entre as duas campanhas.
+
+```powershell
+. .\scripts\preparar-java.ps1
+mvn clean verify
+.\scripts\executar-limiares.ps1
+python scripts/normalizar-limiares.py
+python scripts/analisar-limiares.py
+```
+
+O script de coleta exige alimentação externa e modo Equilibrado, impede suspensão e confere o JAR entre blocos. Para retomar uma coleta, usar o mesmo commit e JAR; para uma campanha nova, arquivar toda a pasta complementar antes de medir. A análise precisa das mesmas dependências Python da análise principal. A normalização altera somente codificação e finais de linha da pasta complementar; nenhum valor medido é modificado.
+
+Os produtos estão em `resultados/complementar-limiares/analise/`: `speedup-por-limiar.csv` contém todos os candidatos em ambas as fases; `limiares-reservados.csv` registra o menor k por mediana no ajuste e seu speedup na avaliação; `medias-processos.csv` e `iteracoes.csv` preservam o detalhamento; `operacoes-resumo.csv` apresenta as contagens; `speedup-limiares.pdf` e `.png` mostram a curva para n=1048576. As bordas k=32 e k=512 são identificadas explicitamente: um vencedor em uma borda não delimita um ótimo interno. Nenhum mínimo observado é tratado como ótimo universal ou como evidência de significância estatística.
+
+Na extensão, o aleatório apresentou mínimo interno nos sete tamanhos em ambas as fases. O crescente manteve H512 como vencedor nos sete tamanhos; o quase ordenado apresentou mínimos internos em dois tamanhos no ajuste e três na avaliação, permanecendo em H512 nos demais. Portanto, a faixa ampliada delimita mínimos observados no aleatório, mas não resolve integralmente o quase ordenado nem o crescente. Em n=1048576, os k escolhidos no ajuste foram 256, 512, 32 e 512, respectivamente para aleatório, crescente, decrescente e quase ordenado; seus speedups na avaliação foram 1,19, 3,46, 2,28 e 1,72. No aleatório desse tamanho, a menor mediana descritiva da avaliação foi H128; a escolha H256 foi mantida para não reutilizar a avaliação como ajuste.
+
 ## Editar e compilar o artigo
 
 `artigo/artigo-final.tex` é o documento final, `artigo/artigo-parcial.tex` preserva o primeiro bimestre e `artigo/referencias.bib` contém as dez referências. Os estilos SBC são mantidos sem alteração. No Overleaf, carregar os arquivos dessa pasta e suas figuras e selecionar `artigo-final.tex`.
@@ -115,7 +135,7 @@ pdflatex artigo-final.tex
 pdflatex artigo-final.tex
 ```
 
-Alternativa: `tectonic artigo-final.tex`. `scripts/preparar-artigo.py` reconstrói o texto final a partir da versão parcial e da síntese medida; executá-lo substitui a versão final gerada e deve ser feito antes de edições manuais. `scripts/gerar-matriz-pdf.py` atualiza o PDF da matriz a partir do XLSX corrigido e recompõe o anexo do artigo parcial.
+Alternativa: `tectonic artigo-final.tex`. O artigo atual contém revisões manuais e a extensão dos limiares. **Não executar `scripts/preparar-artigo.py` para reconstruí-lo:** esse gerador histórico usa somente a versão parcial e a análise principal e sobrescreve as revisões posteriores. Compilar diretamente o LaTeX preserva o texto atual. `scripts/gerar-matriz-pdf.py` atualiza o PDF da matriz a partir do XLSX corrigido e recompõe o anexo do artigo parcial.
 
 Os estilos `sbc-template.sty` e `sbc.bst` foram obtidos da [cópia mantida pela UEFS](https://github.com/uefs/sbc-template-latex), também distribuída como [modelo SBC no SBGames](https://www.sbgames.org/arquivos/Template_SBC/template-latex/). A codificação dos comentários do arquivo de estilo foi convertida para UTF-8 no primeiro bimestre, preservando a formatação do template.
 

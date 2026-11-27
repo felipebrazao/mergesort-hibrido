@@ -10,11 +10,15 @@ Java 21, JMH 1.37, três forks, cinco aquecimentos, dez medidas por fork, duraç
 
 Os 56 blocos de perfil/fase/tamanho são embaralhados por Fisher–Yates com `System.Random(27112026)` antes de medir; a ordem é publicada. A ordem interna é a do JMH. O JAR não será recompilado durante a coleta. Ambiente, commit e hashes do JAR e dos fontes identificam a versão executada. Blocos incompletos são preservados e exigem arquivamento explícito; não há exclusão de tempos conforme conveniência.
 
+Na verificação inicial foi detectado que chamadas repetidas a `OptionsBuilder.param` acumulavam tamanhos. Essa execução foi interrompida antes de aceitar qualquer bloco e seus registros foram preservados em `preparacao-interrompida/`. O filtro foi corrigido, `mvn clean verify` passou novamente com sete testes e a coleta válida foi iniciada com o novo commit e JAR registrados em `ambiente.json`. Os registros da preparação não entram na análise; essa decisão decorre de configuração incorreta, não de seus tempos.
+
 ## Contagens e análise
 
 As seis variantes são contadas separadamente da medição de tempo, cobrindo as três novas e as referências comuns. Dez sementes para aleatório/quase ordenado e uma para cada perfil determinístico, por fase: 1848 linhas. A ordenação é verificada contra `Arrays.sort`.
 
 A estatística de cada configuração é a mediana das três médias de dez iterações por processo. A escolha de k ocorre somente no ajuste, com menor k em empate exato; publica-se seu speedup na avaliação, calculado como tempo PURO dividido pelo tempo híbrido da mesma campanha. Tabelas incluem todas as variantes, médias por processo e dispersão. A figura principal mostra speedup contra k em n=1048576, sem combinar tempos absolutos das duas campanhas.
+
+O analisador confere as contagens crescentes e decrescentes por fórmulas recursivas independentes da instrumentação e compara as 924 instâncias de PURO/H32/H64 com as contagens publicadas anteriormente. Essa comparação trata exclusivamente de operações, não de tempos absolutos. A campanha concluída passou nessas verificações e preservou os 131 arquivos das duas pastas da campanha principal.
 
 Um mínimo interno é apenas o menor valor observado entre os candidatos e deve ser contextualizado pela dispersão. Se H32 vencer, a borda inferior desta campanha não foi delimitada; se H512 vencer, a borda superior continua aberta. No crescente, a inserção é linear por folha e cortes maiores podem continuar vantajosos; não se pressupõe um ótimo interno nem que esta campanha necessariamente o encontre. Não se alega significância estatística ou ótimo universal.
 
