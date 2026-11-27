@@ -141,7 +141,7 @@ A vitória em 28 de 28 combinações, contudo, não valida por si só a seleçã
 \caption{Tempo mediano das médias por processo na avaliação. Faixas indicam mínimo e máximo entre os três processos. O corte selecionado pode mudar com $n$; H24 é uma configuração fixa.}
 \label{fig:tempos}
 \end{figure}
-A Figura~\ref{fig:limiares} apresenta as opções da campanha principal em $n=1048576$. O maior limiar, $k=64$, foi escolhido no ajuste em 19 das 28 combinações e teve a menor mediana na avaliação em 16 das 21 combinações dos perfis aleatório, crescente e quase ordenado. Uma vitória na borda não determina a posição do ótimo; motivou, portanto, a extensão abaixo. No decrescente, os melhores cortes da faixa inicial ficaram entre 16 e 24, coerentemente com o custo quadrático das folhas de inserção. Aumentar $k$ indefinidamente não garante redução de tempo: em pior caso, $k=n$ realiza Insertion Sort quadrático.
+A Figura~\ref{fig:limiares} apresenta as opções da campanha principal em $n=1048576$. O maior limiar, $k=64$, foi escolhido no ajuste em 19 das 28 combinações e teve a menor mediana na avaliação em 16 das 21 combinações dos perfis aleatório, crescente e quase ordenado. Uma vitória na borda não determina a posição do ótimo; motivou, portanto, a extensão abaixo. No decrescente, os melhores cortes da faixa inicial ficaram entre 16 e 24, coerentemente com o custo quadrático das folhas de inserção.
 \begin{figure}[htbp]
 \centering\includegraphics[width=\linewidth]{figuras/limiares.pdf}
 \caption{Speedup por limiar em $n=1048576$, usando a avaliação. Comparações entre H16/H24 e H32/H48 não separam algoritmos diferentes nesse tamanho.}
@@ -156,13 +156,13 @@ No aleatório, os menores tempos medianos foram internos nos sete tamanhos, em a
 No quase ordenado, houve mínimos internos em dois tamanhos no ajuste e três na avaliação; nos demais, venceu H512. No maior tamanho, H512 teve $S=1{,}72$: a faixa ainda não delimita um mínimo interno nesse caso. No crescente, H512 teve $S=3{,}46$; no decrescente, H32 teve $S=2{,}28$, na borda inferior. São mínimos descritivos, sujeitos à dispersão, não cortes ótimos exatos ou universais. Tabelas e curvas por limiar acompanham os dados complementares do repositório.
 
 \subsection{Crescimento empírico e ajuste}
-Para limiar fixo, a previsão de pior caso é $\Theta(n\log n)$. A Figura~\ref{fig:normalizado} divide os tempos por $n\log_2 n$ para tornar desvios visíveis. A razão não precisa ser constante em tamanhos finitos: termos de menor ordem, custos de chamadas, compilação JIT, estado da memória e frequência efetiva também influenciam o tempo.
+Para limiar fixo, a previsão de pior caso é $\Theta(n\log n)$. A Figura~\ref{fig:normalizado} divide os tempos por $n\log_2 n$ para tornar desvios visíveis. A razão não precisa ser constante, e os dados divergem. No aleatório, $t/(n\log_2 n)$ de PURO passou de 4,9~ns em $n=1024$ para 7,8 a 8,8~ns entre 4096 e 262144 e para 11,1~ns em 655360 e 1048576. O salto final coincide com o ponto em que vetor e buffer, juntos com cerca de 5~MiB, excedem os 4~MiB de cache L3 do processador. Os perfis crescente e decrescente percorrem a mesma memória sem salto semelhante, e o decrescente chegou a cair de 3,2 para 2,1~ns; logo, a capacidade do cache não explica sozinha a divergência. Sua combinação com desvios condicionais imprevisíveis, presentes nas intercalações do aleatório, é uma hipótese plausível, não verificada sem contadores de hardware.
 \begin{figure}[htbp]
 \centering\includegraphics[width=\linewidth]{figuras/normalizado.pdf}
 \caption{Tempo normalizado por $n\log_2 n$ para PURO e H24. O tamanho não potência de dois pode alterar o tamanho efetivo das folhas.}
 \label{fig:normalizado}
 \end{figure}
-A Tabela~\ref{tab:ajustes} fornece os coeficientes de H24 em microssegundos; os demais ajustes estão nos dados da análise. Coeficientes negativos são admissíveis no ajuste descritivo sobre esse intervalo e não representam custos físicos negativos. O erro quadrático médio (RMSE) é apresentado em milissegundos. Os resíduos da Figura~\ref{fig:residuos} mostram as divergências que o valor de $R^2$ sozinho pode ocultar.
+A Tabela~\ref{tab:ajustes} fornece os coeficientes de H24 em microssegundos; os demais ajustes estão nos dados da análise. Coeficientes negativos são admissíveis no ajuste descritivo sobre esse intervalo e não representam custos físicos negativos. Os resíduos da Figura~\ref{fig:residuos} mostram as divergências que o valor de $R^2$ sozinho pode ocultar.
 \begin{table}[htbp]
 \centering\small
 \caption{Ajuste $t=a n\log_2n+b n+c$ para H24, com sete pontos.}
@@ -192,7 +192,7 @@ Nos tamanhos potência de dois, a identidade das folhas produz igualdade das con
 
 Em entrada decrescente com $n=1048576$, o corte selecionado $k=24$ realizou 16,25 milhões de comparações e 42,40 milhões de escritas, contra 10,49 e 41,94 milhões no convencional. A razão temporal reservada foi $S=2,11$. As contagens caracterizam o algoritmo, mas não formam, isoladamente, um modelo suficiente do tempo da JVM.
 
-Para $n=1048576$, o conteúdo do buffer ocupa 4194304 bytes (4 MiB), e o vetor de entrada ocupa outros 4 MiB. Esse cálculo é compatível com espaço auxiliar $\Theta(n)$, acrescido da pilha logarítmica, e independe do heap de 1 GiB. As bases, referências e estruturas internas do JMH pertencem ao aparato de medição. Não foi realizada medição de memória residente exclusiva nem de faltas de cache.
+Para $n=1048576$, o conteúdo do buffer ocupa 4194304 bytes (4 MiB), e o vetor de entrada ocupa outros 4 MiB. Esse cálculo é compatível com espaço auxiliar $\Theta(n)$, acrescido da pilha logarítmica, e independe do heap de 1 GiB. Não foi realizada medição de memória residente exclusiva nem de faltas de cache.
 
 \subsection{Ameaças à validade}
 Os resultados se restringem a inteiros e dados sintéticos em um computador. Três processos fornecem poucas unidades independentes para inferência; as amplitudes publicadas e o controle PURO/H1 recomendam cautela diante de diferenças pequenas. O speedup de H64, medido nas duas campanhas, variou entre 0,72 e 1,53 vezes o valor original, reforçando essa cautela. As iterações curtas, aquecimento limitado, cópia por invocação, ordem fixa dentro dos blocos e execução tardia do tamanho adicional podem afetar as comparações. A atividade concorrente conhecida de preparação motivou as duas repetições documentadas, sem ocultar os dados originais; outras atividades do sistema, temperatura, frequência e pausas de GC não foram isoladas por instrumentação dedicada.
