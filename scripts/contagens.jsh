@@ -4,7 +4,7 @@ import java.nio.file.*;
 import java.io.*;
 import java.util.*;
 Path saida=Path.of(System.getProperty("saida","resultados/final"));
-List<String> variantes=Arrays.asList(System.getProperty("variantes","PURO,H1,H4,H8,H16,H24,H32,H48,H64,H128,H256,H512").split(","));
+List<String> variantes=Arrays.asList(System.getProperty("variantes","PURO,H1,H4,H8,H16,H24,H32,H48,H64").split(","));
 Files.createDirectories(saida);
 PrintWriter w=new PrintWriter(Files.newBufferedWriter(saida.resolve("contagens.csv")));
 w.println("fase,perfil,n,variante,semente,comparacoes,movimentacoes,buffer_bytes");
