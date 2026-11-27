@@ -25,8 +25,9 @@ public final class Experimentos {
           .result(out.resolve("jmh.json").toString());
         if(piloto) {b.param("n","1024","1048576").param("perfil","aleatorio").param("variante","PURO","H24").param("fase","ajuste");}
         if(complementar) {
-            b.param("variante","PURO","H32","H64","H128","H256","H512")
-             .param("n","1024","4096","16384","65536","262144","655360","1048576");
+            b.param("variante","PURO","H32","H64","H128","H256","H512");
+            // OptionsBuilder acumula valores em chamadas repetidas a param.
+            if(args.length<=1) b.param("n","1024","4096","16384","65536","262144","655360","1048576");
         } else if(!piloto) {
             // Preserva o conjunto da campanha principal após ampliar o @Param.
             b.param("variante","PURO","H1","H4","H8","H16","H24","H32","H48","H64");
