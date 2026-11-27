@@ -59,7 +59,7 @@
     "slide": 8,
     "titulo": "Tempo em função do tamanho",
     "integrante": "Gabriel Coelho Goes",
-    "segundos": 80,
+    "segundos": 70,
     "roteiro": "Ler os quatro perfis e comparar PURO com H24, que mantém um corte fixo. Os eixos deste slide são lineares; a versão em escala logarítmica, com amplitudes por processo, está no artigo. Os pontos são medianas das três médias por processo, nas sementes reservadas. Não interpretar a linha ligando os sete pontos como previsão para qualquer tamanho intermediário.",
     "fontes": "resultados/analise/resumo-configuracoes.csv, fase avaliacao."
   },
@@ -67,48 +67,56 @@
     "slide": 9,
     "titulo": "Limiar escolhido no ajuste",
     "integrante": "Gabriel Coelho Goes",
-    "segundos": 70,
-    "roteiro": "Usar a tabela para comparar os quatro perfis no maior tamanho. Cada k veio apenas do ajuste; os tempos e speedups vêm da avaliação. Explicar speedup como tempo do convencional dividido pelo do híbrido. Um valor maior que um indica menor mediana do híbrido. O artigo contém todos os 28 pares de tamanho e perfil.",
+    "segundos": 60,
+    "roteiro": "Usar a tabela para comparar os quatro perfis no maior tamanho. Cada k veio apenas do ajuste; os tempos e speedups vêm da avaliação. Explicar speedup como tempo do convencional dividido pelo do híbrido. Um valor maior que um indica menor mediana do híbrido. O artigo contém todos os 28 pares de tamanho e perfil. A nota inferior mostra que, nas 28 combinações, escolher k por caso deu média geométrica de 2,50×, contra 2,35× do H64 fixo; a vantagem veio quase toda do perfil decrescente.",
     "fontes": "Artigo final e resultados/analise/sintese.json"
   },
   {
     "slide": 10,
     "titulo": "Efeito do limiar no maior tamanho",
     "integrante": "Gabriel Coelho Goes",
-    "segundos": 70,
+    "segundos": 60,
     "roteiro": "Comparar todas as opções, sem restringir a explicação ao vencedor. A linha de referência marca speedup um. Neste tamanho potência de dois, H16/H24 e H32/H48 executam as mesmas folhas; diferenças entre esses pares são ruído de tempo. No tamanho 655360, as contagens passam a distingui-los. Não afirmar que um ótimo fora do intervalo foi encontrado.",
     "fontes": "Artigo final e resultados/analise/sintese.json"
   },
   {
     "slide": 11,
+    "titulo": "Extensão da faixa até k = 512",
+    "integrante": "Gabriel Coelho Goes",
+    "segundos": 60,
+    "roteiro": "Apresentar a campanha complementar, feita no mesmo notebook e com o mesmo protocolo, medindo PURO, H32, H64, H128, H256 e H512. Os speedups usam o PURO da própria campanha; tempos absolutos não são comparados entre campanhas. No aleatório, o menor tempo ficou dentro da faixa nos sete tamanhos. No crescente, H512 venceu sempre: em entrada ordenada a inserção é linear, então cortes maiores continuam reduzindo intercalações. No decrescente, H32 ficou na borda inferior desta campanha, mas a campanha principal já mostrava o ótimo entre 16 e 24. O quase ordenado teve mínimo interno em apenas três tamanhos.",
+    "fontes": "Artigo final e resultados/complementar-limiares/analise/limiares-reservados.csv"
+  },
+  {
+    "slide": 12,
     "titulo": "Contagens explicam parte do compromisso",
     "integrante": "João Ricardo Silva de Almeida",
-    "segundos": 70,
+    "segundos": 60,
     "roteiro": "As operações são medidas separadamente, sem perturbar os tempos principais. O gráfico conta escritas em vetor e buffer, incluindo a cópia de volta. Em entradas crescentes a inserção não desloca o prefixo; em decrescentes pode deslocá-lo inteiro. O buffer exige 4n bytes de conteúdo: quatro MiB no maior tamanho, além do vetor de entrada e pilha. Não confundir isso com o heap total da JVM.",
     "fontes": "Artigo final e resultados/analise/sintese.json"
   },
   {
-    "slide": 12,
+    "slide": 13,
     "titulo": "Teoria, ajuste empírico e resíduos",
     "integrante": "João Ricardo Silva de Almeida",
-    "segundos": 70,
+    "segundos": 60,
     "roteiro": "Apresentar o modelo ajustado e ler os resíduos para a entrada aleatória. São sete pontos e três coeficientes; um R² alto não prova a complexidade. Os resíduos mostram exatamente a diferença entre observação e ajuste. Termos de menor ordem, JIT, estado da memória e temperatura são explicações plausíveis, não causas medidas neste estudo. Coeficientes e resíduos completos acompanham o artigo.",
     "fontes": "Artigo final e resultados/analise/sintese.json"
   },
   {
-    "slide": 13,
+    "slide": 14,
     "titulo": "Limitações e próximos testes",
     "integrante": "João Ricardo Silva de Almeida",
     "segundos": 60,
-    "roteiro": "Reunir as limitações sem atribuir conclusões que os dados não oferecem. É uma máquina, inteiros e entradas sintéticas. O processo tem duração curta e apenas três forks. A ordem interna fixa e o tamanho adicional ao final podem refletir deriva temporal. Repetimos somente os dois blocos inicialmente afetados pela instalação das ferramentas e preservamos os originais. Não houve contadores de cache ou perfilador dedicado de GC. Próximos passos são ampliar durações, processos e máquinas e randomizar as variantes.",
+    "roteiro": "Reunir as limitações sem atribuir conclusões que os dados não oferecem. É uma máquina, inteiros e entradas sintéticas. O processo tem duração curta e apenas três forks. A ordem interna fixa e o tamanho adicional ao final podem refletir deriva temporal. Repetimos somente os dois blocos inicialmente afetados pela instalação das ferramentas e preservamos os originais. O speedup do H64, medido nas duas campanhas, variou de 0,72× a 1,53×, o que mostra o tamanho do ruído. Não houve contadores de cache ou perfilador dedicado de GC. Próximos passos são ampliar durações, processos e máquinas e randomizar as variantes.",
     "fontes": "Artigo final e resultados/analise/sintese.json"
   },
   {
-    "slide": 14,
+    "slide": 15,
     "titulo": "Conclusões",
     "integrante": "João Ricardo Silva de Almeida",
-    "segundos": 60,
-    "roteiro": "Responder à pergunta: alterar o caso-base muda o custo observado, dentro dos limiares e do ambiente testados. Os cortes escolhidos no ajuste apresentaram menor mediana em 28 de 28 combinações de avaliação. Isso não demonstra um corte universal ou significância em todas as diferenças. Explicar a equivalência de limiares e a necessidade de considerar perfil, tamanho e ruído. Encerrar com o repositório público, que contém fontes, gerador, scripts, dados e instruções.",
+    "segundos": 50,
+    "roteiro": "Responder à pergunta: alterar o caso-base muda o custo observado, dentro dos limiares e do ambiente testados. Os cortes escolhidos no ajuste venceram o PURO em 28 de 28 combinações, mas um H64 fixo teve desempenho equivalente em três dos quatro perfis. Com a extensão até 512, o ótimo ficou dentro da faixa no aleatório e no decrescente; no crescente e na maior parte do quase ordenado, continuou na borda superior. Não há corte universal nem significância em todas as diferenças. Encerrar com o repositório público, que contém fontes, gerador, scripts, dados e instruções.",
     "fontes": "Artigo final, conclusão; resultados/analise/limiares-reservados.csv."
   }
 ]
