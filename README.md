@@ -10,7 +10,6 @@ Estudo teórico e experimental do efeito do limiar de troca entre Merge Sort e I
 |---|---|
 | Artigo final, modelo SBC | [PDF](entrega/segundo-bimestre/artigo-final.pdf) |
 | Seminário final de 15 minutos | [PowerPoint editável](entrega/segundo-bimestre/apresentacao-final.pptx) · [PDF](entrega/segundo-bimestre/apresentacao-final.pdf) |
-| Roteiro dividido entre os quatro integrantes | [PDF](entrega/segundo-bimestre/roteiro-seminario.pdf) |
 | Artigo parcial do primeiro bimestre | [PDF](entrega/primeiro-bimestre/artigo-parcial.pdf) |
 | Matriz de referências corrigida | [XLSX](entrega/primeiro-bimestre/matriz-referencias.xlsx) · [PDF](entrega/primeiro-bimestre/matriz-referencias.pdf) |
 
