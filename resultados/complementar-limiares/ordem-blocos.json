@@ -1,0 +1,282 @@
+[
+  {
+    "perfil": "crescente",
+    "fase": "avaliacao",
+    "n": 65536
+  },
+  {
+    "perfil": "decrescente",
+    "fase": "ajuste",
+    "n": 1048576
+  },
+  {
+    "perfil": "aleatorio",
+    "fase": "ajuste",
+    "n": 65536
+  },
+  {
+    "perfil": "crescente",
+    "fase": "avaliacao",
+    "n": 4096
+  },
+  {
+    "perfil": "decrescente",
+    "fase": "ajuste",
+    "n": 1024
+  },
+  {
+    "perfil": "aleatorio",
+    "fase": "ajuste",
+    "n": 16384
+  },
+  {
+    "perfil": "decrescente",
+    "fase": "avaliacao",
+    "n": 1024
+  },
+  {
+    "perfil": "quase",
+    "fase": "avaliacao",
+    "n": 16384
+  },
+  {
+    "perfil": "aleatorio",
+    "fase": "avaliacao",
+    "n": 262144
+  },
+  {
+    "perfil": "crescente",
+    "fase": "avaliacao",
+    "n": 262144
+  },
+  {
+    "perfil": "crescente",
+    "fase": "ajuste",
+    "n": 1024
+  },
+  {
+    "perfil": "decrescente",
+    "fase": "avaliacao",
+    "n": 262144
+  },
+  {
+    "perfil": "decrescente",
+    "fase": "avaliacao",
+    "n": 65536
+  },
+  {
+    "perfil": "crescente",
+    "fase": "ajuste",
+    "n": 1048576
+  },
+  {
+    "perfil": "crescente",
+    "fase": "avaliacao",
+    "n": 1024
+  },
+  {
+    "perfil": "crescente",
+    "fase": "ajuste",
+    "n": 4096
+  },
+  {
+    "perfil": "quase",
+    "fase": "ajuste",
+    "n": 4096
+  },
+  {
+    "perfil": "aleatorio",
+    "fase": "avaliacao",
+    "n": 16384
+  },
+  {
+    "perfil": "decrescente",
+    "fase": "ajuste",
+    "n": 16384
+  },
+  {
+    "perfil": "decrescente",
+    "fase": "ajuste",
+    "n": 262144
+  },
+  {
+    "perfil": "quase",
+    "fase": "avaliacao",
+    "n": 4096
+  },
+  {
+    "perfil": "aleatorio",
+    "fase": "avaliacao",
+    "n": 655360
+  },
+  {
+    "perfil": "aleatorio",
+    "fase": "avaliacao",
+    "n": 4096
+  },
+  {
+    "perfil": "decrescente",
+    "fase": "avaliacao",
+    "n": 1048576
+  },
+  {
+    "perfil": "aleatorio",
+    "fase": "ajuste",
+    "n": 4096
+  },
+  {
+    "perfil": "quase",
+    "fase": "ajuste",
+    "n": 655360
+  },
+  {
+    "perfil": "aleatorio",
+    "fase": "ajuste",
+    "n": 1048576
+  },
+  {
+    "perfil": "aleatorio",
+    "fase": "avaliacao",
+    "n": 1048576
+  },
+  {
+    "perfil": "quase",
+    "fase": "ajuste",
+    "n": 65536
+  },
+  {
+    "perfil": "quase",
+    "fase": "ajuste",
+    "n": 262144
+  },
+  {
+    "perfil": "quase",
+    "fase": "ajuste",
+    "n": 1048576
+  },
+  {
+    "perfil": "aleatorio",
+    "fase": "ajuste",
+    "n": 262144
+  },
+  {
+    "perfil": "crescente",
+    "fase": "ajuste",
+    "n": 655360
+  },
+  {
+    "perfil": "aleatorio",
+    "fase": "avaliacao",
+    "n": 1024
+  },
+  {
+    "perfil": "quase",
+    "fase": "avaliacao",
+    "n": 1024
+  },
+  {
+    "perfil": "aleatorio",
+    "fase": "avaliacao",
+    "n": 65536
+  },
+  {
+    "perfil": "aleatorio",
+    "fase": "ajuste",
+    "n": 655360
+  },
+  {
+    "perfil": "crescente",
+    "fase": "avaliacao",
+    "n": 655360
+  },
+  {
+    "perfil": "decrescente",
+    "fase": "avaliacao",
+    "n": 655360
+  },
+  {
+    "perfil": "quase",
+    "fase": "ajuste",
+    "n": 1024
+  },
+  {
+    "perfil": "decrescente",
+    "fase": "ajuste",
+    "n": 655360
+  },
+  {
+    "perfil": "crescente",
+    "fase": "ajuste",
+    "n": 65536
+  },
+  {
+    "perfil": "quase",
+    "fase": "avaliacao",
+    "n": 65536
+  },
+  {
+    "perfil": "crescente",
+    "fase": "avaliacao",
+    "n": 1048576
+  },
+  {
+    "perfil": "decrescente",
+    "fase": "avaliacao",
+    "n": 4096
+  },
+  {
+    "perfil": "quase",
+    "fase": "avaliacao",
+    "n": 1048576
+  },
+  {
+    "perfil": "decrescente",
+    "fase": "ajuste",
+    "n": 4096
+  },
+  {
+    "perfil": "quase",
+    "fase": "avaliacao",
+    "n": 262144
+  },
+  {
+    "perfil": "quase",
+    "fase": "avaliacao",
+    "n": 655360
+  },
+  {
+    "perfil": "decrescente",
+    "fase": "avaliacao",
+    "n": 16384
+  },
+  {
+    "perfil": "decrescente",
+    "fase": "ajuste",
+    "n": 65536
+  },
+  {
+    "perfil": "crescente",
+    "fase": "ajuste",
+    "n": 16384
+  },
+  {
+    "perfil": "quase",
+    "fase": "ajuste",
+    "n": 16384
+  },
+  {
+    "perfil": "crescente",
+    "fase": "ajuste",
+    "n": 262144
+  },
+  {
+    "perfil": "aleatorio",
+    "fase": "ajuste",
+    "n": 1024
+  },
+  {
+    "perfil": "crescente",
+    "fase": "avaliacao",
+    "n": 16384
+  }
+]

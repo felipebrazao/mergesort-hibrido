@@ -1,0 +1,29 @@
+{
+  "data": "2026-11-27T15:51:26.0530886-03:00",
+  "java": "openjdk 21.0.13.1 2026-11-17 LTS\r\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+  "processador": "AMD Ryzen 5 7520U with Radeon Graphics",
+  "ram_utilizavel_bytes": 7817785344,
+  "sistema": "Microsoft Windows 11 Home Single Language",
+  "build": "26200",
+  "energia": "GUID do Esquema de Energia: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
+  "alimentacao_externa": true,
+  "jar_sha256": "6E7C5DD233AC0AE07EE62A28C77FEB6ACEC08DF6FEB8C304C977F2197B826123",
+  "revisao_codigo": "09ceff940bbf87ea7cca8ebcdbb1b1d2f59f9892",
+  "jmh": "1.37",
+  "forks": 3,
+  "aquecimentos": 5,
+  "medidas": 10,
+  "duracao_ms": 200,
+  "threads": 1,
+  "heap": "-Xms1g -Xmx1g",
+  "gc": "G1",
+  "semente_ordem": 27112026,
+  "variantes": [
+    "PURO",
+    "H32",
+    "H64",
+    "H128",
+    "H256",
+    "H512"
+  ]
+}

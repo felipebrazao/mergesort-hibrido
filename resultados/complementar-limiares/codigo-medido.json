@@ -1,0 +1,30 @@
+[
+  {
+    "arquivo": "src/main/java/br/cesupa/ordenacao/Contagem.java",
+    "sha256": "262DEFC5981DA69CAFA386CCC061D72A76F672E08E5CCCE94C5E6369603B0488"
+  },
+  {
+    "arquivo": "src/main/java/br/cesupa/ordenacao/Estabilidade.java",
+    "sha256": "8D9D85BF4B8C7E756B3F938A5D0B96A499AB98192E95D94E971A1671EC562CDD"
+  },
+  {
+    "arquivo": "src/main/java/br/cesupa/ordenacao/Experimentos.java",
+    "sha256": "9DEB4A22EDFCA20560A62C8164A5527B66CF0889793DF135552C8C0155941CFB"
+  },
+  {
+    "arquivo": "src/main/java/br/cesupa/ordenacao/Instancias.java",
+    "sha256": "1D9BADFF2CFAFF3AFD5D8DCA5AD7033ADC147E0676A1E45608FE76F06B53F97A"
+  },
+  {
+    "arquivo": "src/main/java/br/cesupa/ordenacao/MergeSort.java",
+    "sha256": "4F32548B27CF0D4489E64ADB0DB2ED5DA7F738DD24D6A3A6EB729119B20A8FE6"
+  },
+  {
+    "arquivo": "src/main/java/br/cesupa/ordenacao/OrdenacaoBenchmark.java",
+    "sha256": "86F2FDA1E7B3694B8CE20CF115B6F98A1E9E3084452BD5FF800F62F3B308C049"
+  },
+  {
+    "arquivo": "src/test/java/br/cesupa/ordenacao/MergeSortTest.java",
+    "sha256": "129DBA6B638BACC53075F902D1EC2B07724F7F87B578686597B54EE31446EC7E"
+  }
+]
