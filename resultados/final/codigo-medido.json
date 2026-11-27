@@ -1,0 +1,30 @@
+﻿[
+    {
+        "arquivo":  "src\\main\\java\\br\\cesupa\\ordenacao\\Contagem.java",
+        "Hash":  "262DEFC5981DA69CAFA386CCC061D72A76F672E08E5CCCE94C5E6369603B0488"
+    },
+    {
+        "arquivo":  "src\\main\\java\\br\\cesupa\\ordenacao\\Estabilidade.java",
+        "Hash":  "8D9D85BF4B8C7E756B3F938A5D0B96A499AB98192E95D94E971A1671EC562CDD"
+    },
+    {
+        "arquivo":  "src\\main\\java\\br\\cesupa\\ordenacao\\Experimentos.java",
+        "Hash":  "AB0CB8AE3DB97A587038E8979B31DB3B8A4C0D76CF7A5CD26F04C9240B660304"
+    },
+    {
+        "arquivo":  "src\\main\\java\\br\\cesupa\\ordenacao\\Instancias.java",
+        "Hash":  "1D9BADFF2CFAFF3AFD5D8DCA5AD7033ADC147E0676A1E45608FE76F06B53F97A"
+    },
+    {
+        "arquivo":  "src\\main\\java\\br\\cesupa\\ordenacao\\MergeSort.java",
+        "Hash":  "4F32548B27CF0D4489E64ADB0DB2ED5DA7F738DD24D6A3A6EB729119B20A8FE6"
+    },
+    {
+        "arquivo":  "src\\main\\java\\br\\cesupa\\ordenacao\\OrdenacaoBenchmark.java",
+        "Hash":  "BD811D0C7EDD55AD98D082CD8054A419C938F551B99B3AA1195AAF4A8A188C54"
+    },
+    {
+        "arquivo":  "src\\test\\java\\br\\cesupa\\ordenacao\\MergeSortTest.java",
+        "Hash":  "AA95D3BDDBE8A61F6B2DA56E7A207A7C5F7ACD2C24FFB73309FC1107BBCE4533"
+    }
+]

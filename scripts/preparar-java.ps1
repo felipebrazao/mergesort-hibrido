@@ -1,4 +1,4 @@
-$ErrorActionPreference='Stop'
+﻿$ErrorActionPreference='Stop'
 $raiz=Split-Path $PSScriptRoot -Parent
 $tools=Join-Path $raiz '.ferramentas'
 New-Item -ItemType Directory -Force -Path $tools | Out-Null
@@ -13,5 +13,5 @@ if(-not(Test-Path -LiteralPath "$tools\jdk-21.0.13.1+2\bin\java.exe")) {
 }
 $env:JAVA_HOME=Join-Path $tools 'jdk-21.0.13.1+2'
 $env:Path="$env:JAVA_HOME\bin;$env:Path"
-& "$env:JAVA_HOME\bin\java.exe" -version
+& "$env:JAVA_HOME\bin\java.exe" --version
 Write-Output 'Java 21 configurado somente nesta sessão PowerShell.'

@@ -1,0 +1,18 @@
+{
+  "data": "2026-11-26T19:28:54.4219894-03:00",
+  "java": "OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS; JDK 21.0.13.1",
+  "processador": "AMD Ryzen 5 7520U with Radeon Graphics         ",
+  "ram_bytes": 7817785344,
+  "sistema": "Microsoft Windows 11 Home Single Language",
+  "build": "26200",
+  "energia": "GUID do Esquema de Energia: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
+  "bateria": {
+    "BatteryStatus": 2,
+    "EstimatedChargeRemaining": 21
+  },
+  "jar_sha256": "E73D73456A7B3BC96A2E957F2B12F3E0A91FFEBFCF0E7F1C8AF5D46C86C88C91",
+  "revisao_base": "3ea4296cd196ff0b0ab0504ca3d354c92278bd23",
+  "jmh": "1.37",
+  "normalizacao": "Versão Java normalizada dos metadados JMH; serialização original do PowerShell preservada em ambiente-inicial-bruto.json.",
+  "revisao_codigo_medido": "a4c1dbd01517f176f30437657a4ccb464818ad76"
+}

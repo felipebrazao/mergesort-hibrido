@@ -1,0 +1,114 @@
+[
+  {
+    "slide": 1,
+    "titulo": "Merge Sort híbrido com Insertion Sort",
+    "integrante": "Felipe Gabriel Souza Libório",
+    "segundos": 30,
+    "roteiro": "Apresentar os quatro integrantes e a pergunta: como o corte para inserção afeta o desempenho, mantendo a mesma intercalação? Explicar que agora mostramos implementação e resultados medidos, dando continuidade ao primeiro bimestre.",
+    "fontes": "Artigo final e resultados/analise/sintese.json"
+  },
+  {
+    "slide": 2,
+    "titulo": "Problema e comparação",
+    "integrante": "Felipe Gabriel Souza Libório",
+    "segundos": 50,
+    "roteiro": "Formalizar entrada, saída e restrição de comparação. Um vetor de inteiros deve resultar na mesma permutação em ordem não decrescente. O parâmetro k limita os casos-base. A contribuição é estudar essa escolha nesta implementação e máquina; não alegar que ninguém a estudou nem que TimSort seja o mesmo algoritmo.",
+    "fontes": "Artigo final e resultados/analise/sintese.json"
+  },
+  {
+    "slide": 3,
+    "titulo": "Dividir, inserir e intercalar",
+    "integrante": "Felipe Gabriel Souza Libório",
+    "segundos": 60,
+    "roteiro": "Usar o exemplo n=16 e k=4. A divisão recursiva cria quatro blocos de quatro, cada um ordenado por inserção. Depois as mesmas intercalações binárias reúnem os blocos. Destacar que k é o maior comprimento tratado por inserção, e não a quantidade de blocos.",
+    "fontes": "Artigo final e resultados/analise/sintese.json"
+  },
+  {
+    "slide": 4,
+    "titulo": "Corretude e complexidade",
+    "integrante": "Felipe Gabriel Souza Libório",
+    "segundos": 70,
+    "roteiro": "Explicar os invariantes de prefixo ordenado na inserção e de menores elementos consumidos na intercalação. A indução combina as metades e preserva a permutação. Estabilidade decorre de deslocar apenas maiores e preferir a esquerda em empates. No pior caso há n/k folhas com custo k² e log(n/k) níveis lineares. O limiar constante mantém n log n; k=n recupera o quadrático.",
+    "fontes": "Artigo final, Seções 2 e 3; R01 e R02 da matriz."
+  },
+  {
+    "slide": 5,
+    "titulo": "Desenho experimental",
+    "integrante": "Felipe Vieira Brazão e Silva",
+    "segundos": 70,
+    "roteiro": "Descrever as nove variantes e os sete tamanhos. O sétimo tamanho foi acrescentado para separar cortes que seriam equivalentes em potências de dois. A interpolação não deve substituir esse teste estrutural. Todos os perfis usam as mesmas instâncias entre variantes. Para o quase ordenado são ceil(n/100) trocas, não 1% de inversões.",
+    "fontes": "documentacao/protocolo-segundo-bimestre.md; scripts e fontes do experimento."
+  },
+  {
+    "slide": 6,
+    "titulo": "Protocolo e avaliação reservada",
+    "integrante": "Felipe Vieira Brazão e Silva",
+    "segundos": 70,
+    "roteiro": "Apresentar as duas faixas de sementes e o compromisso de não selecionar novamente na avaliação. Em cada processo, as dez medidas usam as dez sementes. As três médias por processo são resumidas pela mediana. Aquecimento de cinco iterações e medidas de 200ms foram documentados antes da coleta; são uma limitação. Perfis determinísticos repetem a mesma instância. A cópia por invocação fica fora do método cronometrado.",
+    "fontes": "Artigo final e resultados/analise/sintese.json"
+  },
+  {
+    "slide": 7,
+    "titulo": "Controle de equivalência e dispersão",
+    "integrante": "Felipe Vieira Brazão e Silva",
+    "segundos": 70,
+    "roteiro": "Explicar por que H1 e PURO são o mesmo algoritmo neste código. Suas contagens são iguais, mas as razões de tempo observadas foram de 0,89 a 1,12. Isso torna visível a variabilidade de execução. Não tratar cada iteração de uma JVM como uma máquina independente. São três unidades de processo por configuração; não fazemos uma alegação de significância estatística.",
+    "fontes": "Artigo final e resultados/analise/sintese.json"
+  },
+  {
+    "slide": 8,
+    "titulo": "Tempo em função do tamanho",
+    "integrante": "Gabriel Coelho Goes",
+    "segundos": 80,
+    "roteiro": "Ler os quatro perfis e comparar PURO com H24, que mantém um corte fixo. Os eixos deste slide são lineares; a versão em escala logarítmica, com amplitudes por processo, está no artigo. Os pontos são medianas das três médias por processo, nas sementes reservadas. Não interpretar a linha ligando os sete pontos como previsão para qualquer tamanho intermediário.",
+    "fontes": "resultados/analise/resumo-configuracoes.csv, fase avaliacao."
+  },
+  {
+    "slide": 9,
+    "titulo": "Limiar escolhido no ajuste",
+    "integrante": "Gabriel Coelho Goes",
+    "segundos": 70,
+    "roteiro": "Usar a tabela para comparar os quatro perfis no maior tamanho. Cada k veio apenas do ajuste; os tempos e speedups vêm da avaliação. Explicar speedup como tempo do convencional dividido pelo do híbrido. Um valor maior que um indica menor mediana do híbrido. O artigo contém todos os 28 pares de tamanho e perfil.",
+    "fontes": "Artigo final e resultados/analise/sintese.json"
+  },
+  {
+    "slide": 10,
+    "titulo": "Efeito do limiar no maior tamanho",
+    "integrante": "Gabriel Coelho Goes",
+    "segundos": 70,
+    "roteiro": "Comparar todas as opções, sem restringir a explicação ao vencedor. A linha de referência marca speedup um. Neste tamanho potência de dois, H16/H24 e H32/H48 executam as mesmas folhas; diferenças entre esses pares são ruído de tempo. No tamanho 655360, as contagens passam a distingui-los. Não afirmar que um ótimo fora do intervalo foi encontrado.",
+    "fontes": "Artigo final e resultados/analise/sintese.json"
+  },
+  {
+    "slide": 11,
+    "titulo": "Contagens explicam parte do compromisso",
+    "integrante": "João Ricardo Silva de Almeida",
+    "segundos": 70,
+    "roteiro": "As operações são medidas separadamente, sem perturbar os tempos principais. O gráfico conta escritas em vetor e buffer, incluindo a cópia de volta. Em entradas crescentes a inserção não desloca o prefixo; em decrescentes pode deslocá-lo inteiro. O buffer exige 4n bytes de conteúdo: quatro MiB no maior tamanho, além do vetor de entrada e pilha. Não confundir isso com o heap total da JVM.",
+    "fontes": "Artigo final e resultados/analise/sintese.json"
+  },
+  {
+    "slide": 12,
+    "titulo": "Teoria, ajuste empírico e resíduos",
+    "integrante": "João Ricardo Silva de Almeida",
+    "segundos": 70,
+    "roteiro": "Apresentar o modelo ajustado e ler os resíduos para a entrada aleatória. São sete pontos e três coeficientes; um R² alto não prova a complexidade. Os resíduos mostram exatamente a diferença entre observação e ajuste. Termos de menor ordem, JIT, estado da memória e temperatura são explicações plausíveis, não causas medidas neste estudo. Coeficientes e resíduos completos acompanham o artigo.",
+    "fontes": "Artigo final e resultados/analise/sintese.json"
+  },
+  {
+    "slide": 13,
+    "titulo": "Limitações e próximos testes",
+    "integrante": "João Ricardo Silva de Almeida",
+    "segundos": 60,
+    "roteiro": "Reunir as limitações sem atribuir conclusões que os dados não oferecem. É uma máquina, inteiros e entradas sintéticas. O processo tem duração curta e apenas três forks. A ordem interna fixa e o tamanho adicional ao final podem refletir deriva temporal. Repetimos somente os dois blocos inicialmente afetados pela instalação das ferramentas e preservamos os originais. Não houve contadores de cache ou perfilador dedicado de GC. Próximos passos são ampliar durações, processos e máquinas e randomizar as variantes.",
+    "fontes": "Artigo final e resultados/analise/sintese.json"
+  },
+  {
+    "slide": 14,
+    "titulo": "Conclusões",
+    "integrante": "João Ricardo Silva de Almeida",
+    "segundos": 60,
+    "roteiro": "Responder à pergunta: alterar o caso-base muda o custo observado, dentro dos limiares e do ambiente testados. Os cortes escolhidos no ajuste apresentaram menor mediana em 28 de 28 combinações de avaliação. Isso não demonstra um corte universal ou significância em todas as diferenças. Explicar a equivalência de limiares e a necessidade de considerar perfil, tamanho e ruído. Encerrar com o repositório público, que contém fontes, gerador, scripts, dados e instruções.",
+    "fontes": "Artigo final, conclusão; resultados/analise/limiares-reservados.csv."
+  }
+]

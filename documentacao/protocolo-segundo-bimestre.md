@@ -42,4 +42,4 @@ Para k fixo, produzir tempo × n, t/(n log2 n), ajuste por mínimos quadrados t=
 
 ## Reprodução
 
-`mvn clean verify package`; `powershell -File scripts/executar.ps1 -Modo piloto`; depois `-Modo final` e `-Modo contagens`. Não executar coletas concorrentes. A análise utiliza Python, numpy, scipy e matplotlib, com dependências registradas. Registrar o hash do JAR e versões antes da coleta; não substituir o JAR enquanto ela estiver em andamento.
+`mvn clean verify`; `powershell -File scripts/executar.ps1 -Modo piloto`; depois `-Modo final` e `-Modo contagens`. Não executar coletas concorrentes. A análise utiliza Python, numpy, scipy e matplotlib, com dependências registradas. Registrar o hash do JAR e versões antes da coleta; não substituir o JAR enquanto ela estiver em andamento.

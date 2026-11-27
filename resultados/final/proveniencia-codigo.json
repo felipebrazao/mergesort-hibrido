@@ -1,0 +1,7 @@
+{
+  "revisao_fontes_java": "a4c1dbd01517f176f30437657a4ccb464818ad76",
+  "url_revisao": "https://github.com/felipebrazao/mergesort-hibrido/tree/a4c1dbd01517f176f30437657a4ccb464818ad76/src",
+  "jar_sha256": "E73D73456A7B3BC96A2E957F2B12F3E0A91FFEBFCF0E7F1C8AF5D46C86C88C91",
+  "manifesto_fontes": "codigo-medido.json",
+  "observacao": "Os fontes Java permaneceram iguais a esta revisão durante a campanha. A revisão base do repositório registrada antes da coleta antecede a inclusão dos fontes e não identifica o código medido."
+}

@@ -1,4 +1,4 @@
-param([ValidateSet('piloto','final','contagens')][string]$Modo='piloto')
+﻿param([ValidateSet('piloto','final','contagens')][string]$Modo='piloto')
 $ErrorActionPreference='Stop'
 $raiz=Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $raiz
@@ -6,8 +6,10 @@ $jdk=Get-ChildItem -LiteralPath "$raiz\.ferramentas" -Directory -Filter 'jdk-21*
 if ($jdk) { $java=Join-Path $jdk.FullName 'bin\java.exe' } else { $java='java' }
 if($Modo -eq 'contagens') {
  $jshell=if($jdk){Join-Path $jdk.FullName 'bin\jshell.exe'}else{'jshell'}
- & $jshell --class-path target\benchmarks.jar scripts\contagens.jsh
- if($LASTEXITCODE -ne 0){throw 'Contagem falhou'};exit
+ $preferencia=$ErrorActionPreference
+ try {$ErrorActionPreference='Continue';& $jshell --class-path target\benchmarks.jar scripts\contagens.jsh;$codigo=$LASTEXITCODE}
+ finally {$ErrorActionPreference=$preferencia}
+ if($codigo -ne 0){throw 'Contagem falhou'};exit
 }
 if($Modo -eq 'piloto') { & $java -jar target\benchmarks.jar piloto; if($LASTEXITCODE -ne 0){throw 'Execução falhou'}; exit }
 New-Item -ItemType Directory -Force resultados\final | Out-Null
@@ -27,7 +29,7 @@ foreach($bloco in $blocos) {
  if(Test-Path -LiteralPath "resultados\final\$nome.json") {
   $valido=$false
   try {
-   $dados=@(Get-Content -LiteralPath "resultados\final\$nome.json" -Raw -Encoding UTF8 | ConvertFrom-Json)
+   $dados=Get-Content -LiteralPath "resultados\final\$nome.json" -Raw -Encoding UTF8 | ConvertFrom-Json
    $valido=$dados.Count -eq 9
    foreach($d in $dados) {
     if(@($d.primaryMetric.rawData).Count -ne 3){$valido=$false}

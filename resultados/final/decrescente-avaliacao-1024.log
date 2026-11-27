@@ -1,0 +1,692 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: C:\artigo-isaac\.ferramentas\jdk-21.0.13.1+2\bin\java.exe
+# VM options: -Xms1g -Xmx1g -XX:+UseG1GC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 200 ms each
+# Measurement: 10 iterations, 200 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar
+# Parameters: (fase = avaliacao, n = 1024, perfil = decrescente, variante = PURO)
+
+# Run progress: 0,00% complete, ETA 00:01:21
+# Fork: 1 of 3
+# Warmup Iteration   1: 41,539 us/op
+# Warmup Iteration   2: 35,339 us/op
+# Warmup Iteration   3: 32,273 us/op
+# Warmup Iteration   4: 33,306 us/op
+# Warmup Iteration   5: 35,079 us/op
+Iteration   1: 35,588 us/op
+Iteration   2: 31,155 us/op
+Iteration   3: 32,004 us/op
+Iteration   4: 34,364 us/op
+Iteration   5: 46,977 us/op
+Iteration   6: 40,558 us/op
+Iteration   7: 38,624 us/op
+Iteration   8: 41,173 us/op
+Iteration   9: 42,341 us/op
+Iteration  10: 35,917 us/op
+
+# Run progress: 3,70% complete, ETA 00:01:38
+# Fork: 2 of 3
+# Warmup Iteration   1: 33,892 us/op
+# Warmup Iteration   2: 31,916 us/op
+# Warmup Iteration   3: 32,525 us/op
+# Warmup Iteration   4: 30,649 us/op
+# Warmup Iteration   5: 31,066 us/op
+Iteration   1: 30,971 us/op
+Iteration   2: 32,513 us/op
+Iteration   3: 34,267 us/op
+Iteration   4: 32,172 us/op
+Iteration   5: 31,042 us/op
+Iteration   6: 30,787 us/op
+Iteration   7: 31,238 us/op
+Iteration   8: 32,692 us/op
+Iteration   9: 39,650 us/op
+Iteration  10: 36,674 us/op
+
+# Run progress: 7,41% complete, ETA 00:01:31
+# Fork: 3 of 3
+# Warmup Iteration   1: 36,722 us/op
+# Warmup Iteration   2: 32,167 us/op
+# Warmup Iteration   3: 31,390 us/op
+# Warmup Iteration   4: 30,943 us/op
+# Warmup Iteration   5: 31,522 us/op
+Iteration   1: 30,947 us/op
+Iteration   2: 31,177 us/op
+Iteration   3: 34,038 us/op
+Iteration   4: 31,326 us/op
+Iteration   5: 31,615 us/op
+Iteration   6: 30,973 us/op
+Iteration   7: 31,705 us/op
+Iteration   8: 34,153 us/op
+Iteration   9: 38,967 us/op
+Iteration  10: 36,183 us/op
+
+
+Result "br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar":
+  34,726 ±(99.9%) 2,809 us/op [Average]
+  (min, avg, max) = (30,787, 34,726, 46,977), stdev = 4,205
+  CI (99.9%): [31,917, 37,535] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: C:\artigo-isaac\.ferramentas\jdk-21.0.13.1+2\bin\java.exe
+# VM options: -Xms1g -Xmx1g -XX:+UseG1GC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 200 ms each
+# Measurement: 10 iterations, 200 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar
+# Parameters: (fase = avaliacao, n = 1024, perfil = decrescente, variante = H1)
+
+# Run progress: 11,11% complete, ETA 00:01:26
+# Fork: 1 of 3
+# Warmup Iteration   1: 34,839 us/op
+# Warmup Iteration   2: 31,238 us/op
+# Warmup Iteration   3: 30,956 us/op
+# Warmup Iteration   4: 30,800 us/op
+# Warmup Iteration   5: 30,564 us/op
+Iteration   1: 32,228 us/op
+Iteration   2: 31,380 us/op
+Iteration   3: 31,377 us/op
+Iteration   4: 31,059 us/op
+Iteration   5: 31,101 us/op
+Iteration   6: 30,214 us/op
+Iteration   7: 30,988 us/op
+Iteration   8: 34,114 us/op
+Iteration   9: 42,016 us/op
+Iteration  10: 41,886 us/op
+
+# Run progress: 14,81% complete, ETA 00:01:22
+# Fork: 2 of 3
+# Warmup Iteration   1: 37,237 us/op
+# Warmup Iteration   2: 30,857 us/op
+# Warmup Iteration   3: 31,334 us/op
+# Warmup Iteration   4: 30,470 us/op
+# Warmup Iteration   5: 30,574 us/op
+Iteration   1: 31,784 us/op
+Iteration   2: 30,942 us/op
+Iteration   3: 30,304 us/op
+Iteration   4: 30,578 us/op
+Iteration   5: 31,122 us/op
+Iteration   6: 30,442 us/op
+Iteration   7: 30,832 us/op
+Iteration   8: 35,333 us/op
+Iteration   9: 41,355 us/op
+Iteration  10: 40,311 us/op
+
+# Run progress: 18,52% complete, ETA 00:01:19
+# Fork: 3 of 3
+# Warmup Iteration   1: 35,399 us/op
+# Warmup Iteration   2: 33,300 us/op
+# Warmup Iteration   3: 32,203 us/op
+# Warmup Iteration   4: 31,981 us/op
+# Warmup Iteration   5: 31,738 us/op
+Iteration   1: 32,345 us/op
+Iteration   2: 35,630 us/op
+Iteration   3: 41,588 us/op
+Iteration   4: 34,406 us/op
+Iteration   5: 31,714 us/op
+Iteration   6: 32,797 us/op
+Iteration   7: 31,945 us/op
+Iteration   8: 34,244 us/op
+Iteration   9: 34,025 us/op
+Iteration  10: 42,931 us/op
+
+
+Result "br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar":
+  34,033 ±(99.9%) 2,785 us/op [Average]
+  (min, avg, max) = (30,214, 34,033, 42,931), stdev = 4,169
+  CI (99.9%): [31,248, 36,818] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: C:\artigo-isaac\.ferramentas\jdk-21.0.13.1+2\bin\java.exe
+# VM options: -Xms1g -Xmx1g -XX:+UseG1GC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 200 ms each
+# Measurement: 10 iterations, 200 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar
+# Parameters: (fase = avaliacao, n = 1024, perfil = decrescente, variante = H4)
+
+# Run progress: 22,22% complete, ETA 00:01:15
+# Fork: 1 of 3
+# Warmup Iteration   1: 19,062 us/op
+# Warmup Iteration   2: 13,698 us/op
+# Warmup Iteration   3: 13,722 us/op
+# Warmup Iteration   4: 13,621 us/op
+# Warmup Iteration   5: 13,863 us/op
+Iteration   1: 13,371 us/op
+Iteration   2: 13,466 us/op
+Iteration   3: 13,521 us/op
+Iteration   4: 13,739 us/op
+Iteration   5: 13,567 us/op
+Iteration   6: 14,229 us/op
+Iteration   7: 13,349 us/op
+Iteration   8: 15,281 us/op
+Iteration   9: 18,147 us/op
+Iteration  10: 17,093 us/op
+
+# Run progress: 25,93% complete, ETA 00:01:11
+# Fork: 2 of 3
+# Warmup Iteration   1: 19,016 us/op
+# Warmup Iteration   2: 14,193 us/op
+# Warmup Iteration   3: 13,436 us/op
+# Warmup Iteration   4: 14,030 us/op
+# Warmup Iteration   5: 14,345 us/op
+Iteration   1: 13,313 us/op
+Iteration   2: 13,722 us/op
+Iteration   3: 13,726 us/op
+Iteration   4: 13,492 us/op
+Iteration   5: 13,394 us/op
+Iteration   6: 13,422 us/op
+Iteration   7: 13,497 us/op
+Iteration   8: 14,726 us/op
+Iteration   9: 19,002 us/op
+Iteration  10: 17,555 us/op
+
+# Run progress: 29,63% complete, ETA 00:01:07
+# Fork: 3 of 3
+# Warmup Iteration   1: 16,916 us/op
+# Warmup Iteration   2: 13,519 us/op
+# Warmup Iteration   3: 13,698 us/op
+# Warmup Iteration   4: 13,729 us/op
+# Warmup Iteration   5: 13,354 us/op
+Iteration   1: 13,331 us/op
+Iteration   2: 13,363 us/op
+Iteration   3: 13,358 us/op
+Iteration   4: 13,524 us/op
+Iteration   5: 13,541 us/op
+Iteration   6: 13,570 us/op
+Iteration   7: 13,364 us/op
+Iteration   8: 13,922 us/op
+Iteration   9: 18,716 us/op
+Iteration  10: 19,534 us/op
+
+
+Result "br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar":
+  14,595 ±(99.9%) 1,328 us/op [Average]
+  (min, avg, max) = (13,313, 14,595, 19,534), stdev = 1,988
+  CI (99.9%): [13,266, 15,923] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: C:\artigo-isaac\.ferramentas\jdk-21.0.13.1+2\bin\java.exe
+# VM options: -Xms1g -Xmx1g -XX:+UseG1GC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 200 ms each
+# Measurement: 10 iterations, 200 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar
+# Parameters: (fase = avaliacao, n = 1024, perfil = decrescente, variante = H8)
+
+# Run progress: 33,33% complete, ETA 00:01:04
+# Fork: 1 of 3
+# Warmup Iteration   1: 17,897 us/op
+# Warmup Iteration   2: 14,211 us/op
+# Warmup Iteration   3: 13,581 us/op
+# Warmup Iteration   4: 13,501 us/op
+# Warmup Iteration   5: 13,558 us/op
+Iteration   1: 13,505 us/op
+Iteration   2: 13,709 us/op
+Iteration   3: 13,496 us/op
+Iteration   4: 13,640 us/op
+Iteration   5: 13,527 us/op
+Iteration   6: 13,510 us/op
+Iteration   7: 13,673 us/op
+Iteration   8: 14,212 us/op
+Iteration   9: 15,937 us/op
+Iteration  10: 15,914 us/op
+
+# Run progress: 37,04% complete, ETA 00:01:00
+# Fork: 2 of 3
+# Warmup Iteration   1: 15,322 us/op
+# Warmup Iteration   2: 11,470 us/op
+# Warmup Iteration   3: 11,537 us/op
+# Warmup Iteration   4: 12,223 us/op
+# Warmup Iteration   5: 11,328 us/op
+Iteration   1: 11,302 us/op
+Iteration   2: 11,343 us/op
+Iteration   3: 11,258 us/op
+Iteration   4: 11,425 us/op
+Iteration   5: 11,475 us/op
+Iteration   6: 11,159 us/op
+Iteration   7: 11,255 us/op
+Iteration   8: 12,465 us/op
+Iteration   9: 15,005 us/op
+Iteration  10: 15,612 us/op
+
+# Run progress: 40,74% complete, ETA 00:00:56
+# Fork: 3 of 3
+# Warmup Iteration   1: 15,000 us/op
+# Warmup Iteration   2: 11,413 us/op
+# Warmup Iteration   3: 11,169 us/op
+# Warmup Iteration   4: 11,576 us/op
+# Warmup Iteration   5: 11,361 us/op
+Iteration   1: 10,991 us/op
+Iteration   2: 11,158 us/op
+Iteration   3: 11,173 us/op
+Iteration   4: 11,326 us/op
+Iteration   5: 11,699 us/op
+Iteration   6: 11,189 us/op
+Iteration   7: 11,439 us/op
+Iteration   8: 12,708 us/op
+Iteration   9: 13,877 us/op
+Iteration  10: 14,761 us/op
+
+
+Result "br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar":
+  12,791 ±(99.9%) 1,079 us/op [Average]
+  (min, avg, max) = (10,991, 12,791, 15,937), stdev = 1,615
+  CI (99.9%): [11,712, 13,871] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: C:\artigo-isaac\.ferramentas\jdk-21.0.13.1+2\bin\java.exe
+# VM options: -Xms1g -Xmx1g -XX:+UseG1GC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 200 ms each
+# Measurement: 10 iterations, 200 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar
+# Parameters: (fase = avaliacao, n = 1024, perfil = decrescente, variante = H16)
+
+# Run progress: 44,44% complete, ETA 00:00:53
+# Fork: 1 of 3
+# Warmup Iteration   1: 15,300 us/op
+# Warmup Iteration   2: 10,012 us/op
+# Warmup Iteration   3: 9,616 us/op
+# Warmup Iteration   4: 10,102 us/op
+# Warmup Iteration   5: 9,577 us/op
+Iteration   1: 9,777 us/op
+Iteration   2: 9,813 us/op
+Iteration   3: 9,837 us/op
+Iteration   4: 10,721 us/op
+Iteration   5: 10,420 us/op
+Iteration   6: 9,900 us/op
+Iteration   7: 10,252 us/op
+Iteration   8: 11,643 us/op
+Iteration   9: 14,894 us/op
+Iteration  10: 13,851 us/op
+
+# Run progress: 48,15% complete, ETA 00:00:49
+# Fork: 2 of 3
+# Warmup Iteration   1: 13,664 us/op
+# Warmup Iteration   2: 10,231 us/op
+# Warmup Iteration   3: 10,163 us/op
+# Warmup Iteration   4: 9,883 us/op
+# Warmup Iteration   5: 9,838 us/op
+Iteration   1: 9,855 us/op
+Iteration   2: 9,663 us/op
+Iteration   3: 9,664 us/op
+Iteration   4: 9,737 us/op
+Iteration   5: 10,610 us/op
+Iteration   6: 9,774 us/op
+Iteration   7: 9,692 us/op
+Iteration   8: 10,847 us/op
+Iteration   9: 12,305 us/op
+Iteration  10: 12,810 us/op
+
+# Run progress: 51,85% complete, ETA 00:00:46
+# Fork: 3 of 3
+# Warmup Iteration   1: 15,937 us/op
+# Warmup Iteration   2: 10,223 us/op
+# Warmup Iteration   3: 9,899 us/op
+# Warmup Iteration   4: 10,854 us/op
+# Warmup Iteration   5: 9,804 us/op
+Iteration   1: 10,022 us/op
+Iteration   2: 9,804 us/op
+Iteration   3: 9,784 us/op
+Iteration   4: 9,784 us/op
+Iteration   5: 9,560 us/op
+Iteration   6: 9,546 us/op
+Iteration   7: 9,861 us/op
+Iteration   8: 10,648 us/op
+Iteration   9: 14,617 us/op
+Iteration  10: 11,718 us/op
+
+
+Result "br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar":
+  10,714 ±(99.9%) 1,016 us/op [Average]
+  (min, avg, max) = (9,546, 10,714, 14,894), stdev = 1,521
+  CI (99.9%): [9,698, 11,730] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: C:\artigo-isaac\.ferramentas\jdk-21.0.13.1+2\bin\java.exe
+# VM options: -Xms1g -Xmx1g -XX:+UseG1GC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 200 ms each
+# Measurement: 10 iterations, 200 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar
+# Parameters: (fase = avaliacao, n = 1024, perfil = decrescente, variante = H24)
+
+# Run progress: 55,56% complete, ETA 00:00:42
+# Fork: 1 of 3
+# Warmup Iteration   1: 15,354 us/op
+# Warmup Iteration   2: 10,122 us/op
+# Warmup Iteration   3: 10,232 us/op
+# Warmup Iteration   4: 9,891 us/op
+# Warmup Iteration   5: 9,907 us/op
+Iteration   1: 10,034 us/op
+Iteration   2: 10,087 us/op
+Iteration   3: 9,940 us/op
+Iteration   4: 10,626 us/op
+Iteration   5: 10,121 us/op
+Iteration   6: 10,010 us/op
+Iteration   7: 9,694 us/op
+Iteration   8: 10,298 us/op
+Iteration   9: 12,112 us/op
+Iteration  10: 12,268 us/op
+
+# Run progress: 59,26% complete, ETA 00:00:39
+# Fork: 2 of 3
+# Warmup Iteration   1: 14,765 us/op
+# Warmup Iteration   2: 9,794 us/op
+# Warmup Iteration   3: 9,707 us/op
+# Warmup Iteration   4: 9,739 us/op
+# Warmup Iteration   5: 9,766 us/op
+Iteration   1: 9,945 us/op
+Iteration   2: 9,693 us/op
+Iteration   3: 9,763 us/op
+Iteration   4: 9,746 us/op
+Iteration   5: 9,680 us/op
+Iteration   6: 9,797 us/op
+Iteration   7: 9,975 us/op
+Iteration   8: 10,133 us/op
+Iteration   9: 11,788 us/op
+Iteration  10: 13,829 us/op
+
+# Run progress: 62,96% complete, ETA 00:00:35
+# Fork: 3 of 3
+# Warmup Iteration   1: 15,242 us/op
+# Warmup Iteration   2: 10,759 us/op
+# Warmup Iteration   3: 10,193 us/op
+# Warmup Iteration   4: 9,810 us/op
+# Warmup Iteration   5: 9,860 us/op
+Iteration   1: 10,080 us/op
+Iteration   2: 9,828 us/op
+Iteration   3: 9,679 us/op
+Iteration   4: 9,727 us/op
+Iteration   5: 9,748 us/op
+Iteration   6: 10,427 us/op
+Iteration   7: 10,325 us/op
+Iteration   8: 11,003 us/op
+Iteration   9: 14,646 us/op
+Iteration  10: 14,213 us/op
+
+
+Result "br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar":
+  10,640 ±(99.9%) 0,937 us/op [Average]
+  (min, avg, max) = (9,679, 10,640, 14,646), stdev = 1,402
+  CI (99.9%): [9,704, 11,577] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: C:\artigo-isaac\.ferramentas\jdk-21.0.13.1+2\bin\java.exe
+# VM options: -Xms1g -Xmx1g -XX:+UseG1GC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 200 ms each
+# Measurement: 10 iterations, 200 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar
+# Parameters: (fase = avaliacao, n = 1024, perfil = decrescente, variante = H32)
+
+# Run progress: 66,67% complete, ETA 00:00:31
+# Fork: 1 of 3
+# Warmup Iteration   1: 23,486 us/op
+# Warmup Iteration   2: 14,194 us/op
+# Warmup Iteration   3: 14,016 us/op
+# Warmup Iteration   4: 14,206 us/op
+# Warmup Iteration   5: 14,105 us/op
+Iteration   1: 14,007 us/op
+Iteration   2: 14,327 us/op
+Iteration   3: 13,928 us/op
+Iteration   4: 13,924 us/op
+Iteration   5: 14,081 us/op
+Iteration   6: 13,891 us/op
+Iteration   7: 13,545 us/op
+Iteration   8: 14,165 us/op
+Iteration   9: 17,544 us/op
+Iteration  10: 15,649 us/op
+
+# Run progress: 70,37% complete, ETA 00:00:28
+# Fork: 2 of 3
+# Warmup Iteration   1: 21,211 us/op
+# Warmup Iteration   2: 13,746 us/op
+# Warmup Iteration   3: 13,523 us/op
+# Warmup Iteration   4: 13,624 us/op
+# Warmup Iteration   5: 13,471 us/op
+Iteration   1: 13,600 us/op
+Iteration   2: 13,558 us/op
+Iteration   3: 13,535 us/op
+Iteration   4: 13,535 us/op
+Iteration   5: 13,405 us/op
+Iteration   6: 13,403 us/op
+Iteration   7: 13,289 us/op
+Iteration   8: 14,255 us/op
+Iteration   9: 15,630 us/op
+Iteration  10: 17,295 us/op
+
+# Run progress: 74,07% complete, ETA 00:00:24
+# Fork: 3 of 3
+# Warmup Iteration   1: 21,148 us/op
+# Warmup Iteration   2: 13,524 us/op
+# Warmup Iteration   3: 13,609 us/op
+# Warmup Iteration   4: 13,543 us/op
+# Warmup Iteration   5: 13,366 us/op
+Iteration   1: 14,013 us/op
+Iteration   2: 13,251 us/op
+Iteration   3: 13,481 us/op
+Iteration   4: 15,260 us/op
+Iteration   5: 13,121 us/op
+Iteration   6: 13,205 us/op
+Iteration   7: 13,597 us/op
+Iteration   8: 14,491 us/op
+Iteration   9: 15,747 us/op
+Iteration  10: 16,114 us/op
+
+
+Result "br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar":
+  14,295 ±(99.9%) 0,788 us/op [Average]
+  (min, avg, max) = (13,121, 14,295, 17,544), stdev = 1,180
+  CI (99.9%): [13,507, 15,083] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: C:\artigo-isaac\.ferramentas\jdk-21.0.13.1+2\bin\java.exe
+# VM options: -Xms1g -Xmx1g -XX:+UseG1GC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 200 ms each
+# Measurement: 10 iterations, 200 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar
+# Parameters: (fase = avaliacao, n = 1024, perfil = decrescente, variante = H48)
+
+# Run progress: 77,78% complete, ETA 00:00:21
+# Fork: 1 of 3
+# Warmup Iteration   1: 24,291 us/op
+# Warmup Iteration   2: 13,592 us/op
+# Warmup Iteration   3: 13,505 us/op
+# Warmup Iteration   4: 13,518 us/op
+# Warmup Iteration   5: 13,268 us/op
+Iteration   1: 13,392 us/op
+Iteration   2: 13,093 us/op
+Iteration   3: 13,502 us/op
+Iteration   4: 13,375 us/op
+Iteration   5: 13,284 us/op
+Iteration   6: 13,443 us/op
+Iteration   7: 13,115 us/op
+Iteration   8: 13,687 us/op
+Iteration   9: 17,743 us/op
+Iteration  10: 19,078 us/op
+
+# Run progress: 81,48% complete, ETA 00:00:17
+# Fork: 2 of 3
+# Warmup Iteration   1: 24,513 us/op
+# Warmup Iteration   2: 15,956 us/op
+# Warmup Iteration   3: 13,570 us/op
+# Warmup Iteration   4: 13,563 us/op
+# Warmup Iteration   5: 13,567 us/op
+Iteration   1: 13,415 us/op
+Iteration   2: 13,851 us/op
+Iteration   3: 13,170 us/op
+Iteration   4: 13,506 us/op
+Iteration   5: 13,358 us/op
+Iteration   6: 14,144 us/op
+Iteration   7: 15,298 us/op
+Iteration   8: 15,029 us/op
+Iteration   9: 15,061 us/op
+Iteration  10: 16,974 us/op
+
+# Run progress: 85,19% complete, ETA 00:00:14
+# Fork: 3 of 3
+# Warmup Iteration   1: 21,203 us/op
+# Warmup Iteration   2: 13,459 us/op
+# Warmup Iteration   3: 13,848 us/op
+# Warmup Iteration   4: 13,434 us/op
+# Warmup Iteration   5: 13,309 us/op
+Iteration   1: 13,525 us/op
+Iteration   2: 13,428 us/op
+Iteration   3: 13,399 us/op
+Iteration   4: 13,275 us/op
+Iteration   5: 13,307 us/op
+Iteration   6: 14,164 us/op
+Iteration   7: 13,279 us/op
+Iteration   8: 13,958 us/op
+Iteration   9: 18,668 us/op
+Iteration  10: 17,560 us/op
+
+
+Result "br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar":
+  14,403 ±(99.9%) 1,176 us/op [Average]
+  (min, avg, max) = (13,093, 14,403, 19,078), stdev = 1,760
+  CI (99.9%): [13,227, 15,579] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: C:\artigo-isaac\.ferramentas\jdk-21.0.13.1+2\bin\java.exe
+# VM options: -Xms1g -Xmx1g -XX:+UseG1GC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 200 ms each
+# Measurement: 10 iterations, 200 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar
+# Parameters: (fase = avaliacao, n = 1024, perfil = decrescente, variante = H64)
+
+# Run progress: 88,89% complete, ETA 00:00:10
+# Fork: 1 of 3
+# Warmup Iteration   1: 23,114 us/op
+# Warmup Iteration   2: 15,020 us/op
+# Warmup Iteration   3: 13,934 us/op
+# Warmup Iteration   4: 14,186 us/op
+# Warmup Iteration   5: 14,158 us/op
+Iteration   1: 15,060 us/op
+Iteration   2: 14,007 us/op
+Iteration   3: 13,793 us/op
+Iteration   4: 14,008 us/op
+Iteration   5: 13,925 us/op
+Iteration   6: 13,956 us/op
+Iteration   7: 13,960 us/op
+Iteration   8: 15,345 us/op
+Iteration   9: 19,962 us/op
+Iteration  10: 17,475 us/op
+
+# Run progress: 92,59% complete, ETA 00:00:07
+# Fork: 2 of 3
+# Warmup Iteration   1: 24,423 us/op
+# Warmup Iteration   2: 14,353 us/op
+# Warmup Iteration   3: 14,600 us/op
+# Warmup Iteration   4: 14,185 us/op
+# Warmup Iteration   5: 14,598 us/op
+Iteration   1: 14,217 us/op
+Iteration   2: 13,907 us/op
+Iteration   3: 14,221 us/op
+Iteration   4: 14,091 us/op
+Iteration   5: 14,121 us/op
+Iteration   6: 14,040 us/op
+Iteration   7: 13,958 us/op
+Iteration   8: 16,272 us/op
+Iteration   9: 19,005 us/op
+Iteration  10: 18,765 us/op
+
+# Run progress: 96,30% complete, ETA 00:00:03
+# Fork: 3 of 3
+# Warmup Iteration   1: 23,928 us/op
+# Warmup Iteration   2: 14,244 us/op
+# Warmup Iteration   3: 13,998 us/op
+# Warmup Iteration   4: 14,068 us/op
+# Warmup Iteration   5: 14,466 us/op
+Iteration   1: 14,032 us/op
+Iteration   2: 13,978 us/op
+Iteration   3: 13,875 us/op
+Iteration   4: 14,010 us/op
+Iteration   5: 13,994 us/op
+Iteration   6: 13,872 us/op
+Iteration   7: 13,863 us/op
+Iteration   8: 15,871 us/op
+Iteration   9: 18,678 us/op
+Iteration  10: 20,502 us/op
+
+
+Result "br.cesupa.ordenacao.OrdenacaoBenchmark.ordenar":
+  15,225 ±(99.9%) 1,394 us/op [Average]
+  (min, avg, max) = (13,793, 15,225, 20,502), stdev = 2,087
+  CI (99.9%): [13,831, 16,620] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:01:35
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                      (fase)   (n)     (perfil)  (variante)  Mode  Cnt   Score   Error  Units
+OrdenacaoBenchmark.ordenar  avaliacao  1024  decrescente        PURO  avgt   30  34,726 ± 2,809  us/op
+OrdenacaoBenchmark.ordenar  avaliacao  1024  decrescente          H1  avgt   30  34,033 ± 2,785  us/op
+OrdenacaoBenchmark.ordenar  avaliacao  1024  decrescente          H4  avgt   30  14,595 ± 1,328  us/op
+OrdenacaoBenchmark.ordenar  avaliacao  1024  decrescente          H8  avgt   30  12,791 ± 1,079  us/op
+OrdenacaoBenchmark.ordenar  avaliacao  1024  decrescente         H16  avgt   30  10,714 ± 1,016  us/op
+OrdenacaoBenchmark.ordenar  avaliacao  1024  decrescente         H24  avgt   30  10,640 ± 0,937  us/op
+OrdenacaoBenchmark.ordenar  avaliacao  1024  decrescente         H32  avgt   30  14,295 ± 0,788  us/op
+OrdenacaoBenchmark.ordenar  avaliacao  1024  decrescente         H48  avgt   30  14,403 ± 1,176  us/op
+OrdenacaoBenchmark.ordenar  avaliacao  1024  decrescente         H64  avgt   30  15,225 ± 1,394  us/op
+
+Benchmark result is saved to resultados\final\decrescente-avaliacao-1024.json

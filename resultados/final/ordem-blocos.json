@@ -1,0 +1,386 @@
+﻿[
+    {
+        "value":  [
+                      "crescente",
+                      "ajuste",
+                      1048576
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "aleatorio",
+                      "avaliacao",
+                      262144
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "crescente",
+                      "avaliacao",
+                      1024
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "aleatorio",
+                      "avaliacao",
+                      1024
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "crescente",
+                      "avaliacao",
+                      1048576
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "decrescente",
+                      "avaliacao",
+                      1024
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "quase",
+                      "avaliacao",
+                      16384
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "decrescente",
+                      "ajuste",
+                      65536
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "decrescente",
+                      "avaliacao",
+                      65536
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "quase",
+                      "ajuste",
+                      16384
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "decrescente",
+                      "avaliacao",
+                      1048576
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "quase",
+                      "ajuste",
+                      65536
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "aleatorio",
+                      "ajuste",
+                      16384
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "aleatorio",
+                      "avaliacao",
+                      4096
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "decrescente",
+                      "ajuste",
+                      4096
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "aleatorio",
+                      "avaliacao",
+                      1048576
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "aleatorio",
+                      "ajuste",
+                      4096
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "crescente",
+                      "ajuste",
+                      1024
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "quase",
+                      "ajuste",
+                      1048576
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "aleatorio",
+                      "avaliacao",
+                      65536
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "crescente",
+                      "ajuste",
+                      262144
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "crescente",
+                      "avaliacao",
+                      65536
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "quase",
+                      "ajuste",
+                      262144
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "aleatorio",
+                      "ajuste",
+                      65536
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "quase",
+                      "avaliacao",
+                      4096
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "aleatorio",
+                      "ajuste",
+                      1048576
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "decrescente",
+                      "avaliacao",
+                      262144
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "aleatorio",
+                      "avaliacao",
+                      16384
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "aleatorio",
+                      "ajuste",
+                      262144
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "quase",
+                      "avaliacao",
+                      1048576
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "decrescente",
+                      "avaliacao",
+                      16384
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "decrescente",
+                      "ajuste",
+                      262144
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "quase",
+                      "avaliacao",
+                      1024
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "crescente",
+                      "ajuste",
+                      4096
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "quase",
+                      "ajuste",
+                      1024
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "crescente",
+                      "avaliacao",
+                      262144
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "decrescente",
+                      "ajuste",
+                      1048576
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "crescente",
+                      "avaliacao",
+                      4096
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "decrescente",
+                      "ajuste",
+                      1024
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "quase",
+                      "avaliacao",
+                      65536
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "quase",
+                      "avaliacao",
+                      262144
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "decrescente",
+                      "avaliacao",
+                      4096
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "decrescente",
+                      "ajuste",
+                      16384
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "crescente",
+                      "ajuste",
+                      16384
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "quase",
+                      "ajuste",
+                      4096
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "crescente",
+                      "ajuste",
+                      65536
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "aleatorio",
+                      "ajuste",
+                      1024
+                  ],
+        "Count":  3
+    },
+    {
+        "value":  [
+                      "crescente",
+                      "avaliacao",
+                      16384
+                  ],
+        "Count":  3
+    }
+]

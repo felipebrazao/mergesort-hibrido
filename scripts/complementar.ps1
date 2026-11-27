@@ -1,6 +1,8 @@
-$ErrorActionPreference='Stop'
+﻿$ErrorActionPreference='Stop'
 $raiz=Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $raiz
+$progresso=Join-Path $raiz 'resultados\final\progresso.log'
+if(Test-Path -LiteralPath $progresso){$texto=[IO.File]::ReadAllText($progresso);[IO.File]::WriteAllText($progresso,$texto,[Text.UTF8Encoding]::new($false))}
 $jdk=Get-ChildItem -LiteralPath "$raiz\.ferramentas" -Directory -Filter 'jdk-21*' | Select-Object -First 1
 $java=Join-Path $jdk.FullName 'bin\java.exe'
 # Extensão predefinida: 655360 = 5*2^17 gera folhas de 20/40 elementos.

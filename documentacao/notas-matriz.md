@@ -10,7 +10,7 @@ O grupo confirmou consulta às dez fontes e indicou R08, R09 e R10 como leituras
 
 Os livros foram sintetizados no escopo básico do tema, apoiado na consulta do grupo, no material dos autores e nas páginas das editoras. Não se declara que o assistente leu integralmente os livros. As conclusões específicas sobre os artigos foram conferidas em páginas e textos acessíveis dos editores/autores. A qualificação foi consultada em CAPES e ICORE, com ciclo, área e limites registrados em qualificacao-veiculos.md. R04 e R06 não foram localizados nos recortes consultados; isso não demonstra inexistência de classificação histórica.
 
-O contador do modelo marca sete artigos por tipo cadastrado, incluindo R04. A cota de revisão por pares é sustentada por R05–R10, sem depender do status editorial de R04. O ano-limite 2021 do modelo foi preservado; R02, R09 e R10 são de 2022/2023 e também atendem a um corte por anos a partir de 2022.
+O contador considera os seis artigos R05–R10 e exclui R04, cuja revisão por pares não foi confirmada. Assim, a cota não depende do status editorial de R04. As referências da matriz seguem o padrão SBC utilizado no artigo. O ano-limite 2021 do modelo foi preservado; R02, R09 e R10 são de 2022/2023 e também atendem a um corte por anos a partir de 2022.
 
 ## Lacuna proposta
 

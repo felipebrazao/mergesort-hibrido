@@ -1,0 +1,16 @@
+﻿{
+    "data":  "2026-11-26T19:28:54.4219894-03:00",
+    "java":  "java.exe : openjdk version \"21.0.13.1\" 2026-11-17 LTS\r\nNo linha:2 caractere:201\r\n+ ... dered]@{data=(Get-Date -Format o);java=(\u0026 $java -version 2\u003e\u00261 | Out-S ...\r\n+                                             ~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (openjdk version... 2026-11-17 LTS:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+    "processador":  "AMD Ryzen 5 7520U with Radeon Graphics         ",
+    "ram_bytes":  7817785344,
+    "sistema":  "Microsoft Windows 11 Home Single Language",
+    "build":  "26200",
+    "energia":  "GUID do Esquema de Energia: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
+    "bateria":  {
+                    "BatteryStatus":  2,
+                    "EstimatedChargeRemaining":  21
+                },
+    "jar_sha256":  "E73D73456A7B3BC96A2E957F2B12F3E0A91FFEBFCF0E7F1C8AF5D46C86C88C91",
+    "revisao_base":  "3ea4296cd196ff0b0ab0504ca3d354c92278bd23",
+    "jmh":  "1.37"
+}

@@ -1,4 +1,4 @@
-$ErrorActionPreference='Stop'
+﻿$ErrorActionPreference='Stop'
 Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public static class VigiliaExperimento { [DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint flags); }'
 try {
  [void][VigiliaExperimento]::SetThreadExecutionState([uint32]2147483649)
