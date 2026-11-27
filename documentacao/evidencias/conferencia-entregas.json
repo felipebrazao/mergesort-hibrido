@@ -14,11 +14,6 @@
     "caracteres_extraidos": 3937,
     "sha256": "b7d0ef7f0e016a4b39149f787a527165209b477ae8f4a340b0e048e2dadec1c3"
   },
-  "roteiro": {
-    "paginas": 5,
-    "caracteres_extraidos": 10985,
-    "sha256": "ca6cffee0b2cc4fc2c83bcabad1283e9e303bf90e5539bc11af75d509ca48ec6"
-  },
   "xlsx": {
     "revisados_por_pares": 6,
     "cabecalho": "SBC",
@@ -35,7 +30,6 @@
   "pptx": {
     "slides": 14,
     "graficos_nativos": 7,
-    "roteiro_segundos": 900,
     "integrantes": 4
   },
   "experimentos": {
