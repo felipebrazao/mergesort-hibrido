@@ -8,7 +8,7 @@
   "energia": "GUID do Esquema de Energia: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
   "alimentacao_externa": true,
   "jar_sha256": "EDEB19940FADA5A44E0D0F5DC1A8E9C921D6FDB34FE702290DBA21F37562FE8E",
-  "revisao_codigo": "92c9f58f7c3c561890b5c2742814e309c4417673",
+  "revisao_codigo": "f980d95b84eda5e802f815b14a844b890dc6001a",
   "jmh": "1.37",
   "forks": 3,
   "aquecimentos": 5,
